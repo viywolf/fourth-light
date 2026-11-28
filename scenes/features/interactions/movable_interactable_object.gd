@@ -18,6 +18,12 @@ func _ready() -> void:
 	object_id = str(self)
 	if object_type == "":
 		printerr("Object " + str(self) + " has no object type")
+		
+	self.set_collision_layer_value(1, false)
+	self.set_collision_layer_value(2, true)
+	self.set_collision_layer_value(3, true)
+	self.set_collision_mask_value(1, true)
+	self.set_collision_mask_value(3, true)
 
 
 func _physics_process(_delta: float) -> void:
