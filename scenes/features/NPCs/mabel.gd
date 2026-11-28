@@ -1,7 +1,7 @@
 extends NPC
 
 
-func on_item_taken(item: InteractableObject) -> void:
+func on_item_taken(item: MoveableInteractableObject) -> void:
 	# It should already be an item that is takable based 
 	# in the dialogue_bubble script
 	if item.object_type == "ball":

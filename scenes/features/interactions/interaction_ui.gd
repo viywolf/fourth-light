@@ -60,7 +60,7 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 	if GameStatus.is_talking_to_npc and object_type == "NPC":
 		return
 	var new_button: Control = interactable_select_button.instantiate()
-	new_button.change_text(object_name)
+	new_button.change_text(object_type.capitalize())
 	new_button.object_id = object_id
 	new_button.object_type = object_type
 	new_button.custom_info = dialogue_option

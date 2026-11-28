@@ -25,7 +25,7 @@ var current_dialogue_bubble: Node3D
 
 
 @abstract func check_conditions() -> void
-@abstract func on_item_taken(item: InteractableObject) -> void
+@abstract func on_item_taken(item: MoveableInteractableObject) -> void
 
 func _ready() -> void:
 	load_data()

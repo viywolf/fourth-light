@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://br8fibno1fjep"]
+
+[ext_resource type="Script" uid="uid://c46syswgcwk15" path="res://scenes/features/interactions/static_interactable_body.gd" id="1_l1om6"]
+
+[node name="StaticInteractableBody" type="AnimatableBody3D" unique_id=1101539448]
+script = ExtResource("1_l1om6")

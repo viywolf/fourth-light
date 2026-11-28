@@ -1,5 +1,5 @@
-@abstract extends RigidBody3D
-class_name InteractableObject
+@abstract class_name MoveableInteractableObject
+extends RigidBody3D
 
 @export var is_interactable: bool = true
 
@@ -36,7 +36,6 @@ func _physics_process(_delta: float) -> void:
 		):
 		set_rigid_body_velocity(false)
 	else:
-		pass
 		set_rigid_body_velocity(true)
 
 ## Saves and clears angular/linear velocity or sets it

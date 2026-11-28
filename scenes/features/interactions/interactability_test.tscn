@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://02f0h6o325y8" path="res://scenes/ui_scenes/gui.tscn" id="1_nqbjp"]
 [ext_resource type="PackedScene" uid="uid://bc73dohqa5ut2" path="res://scenes/features/player/player_controller.tscn" id="2_1m1t8"]
-[ext_resource type="Script" uid="uid://dgm87bkkggc18" path="res://scripts/interactables/ball.gd" id="6_mqo21"]
+[ext_resource type="Script" uid="uid://dgm87bkkggc18" path="res://scenes/features/interactions/ball.gd" id="6_mqo21"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vrlf"]
 size = Vector3(50, 1, 50)
