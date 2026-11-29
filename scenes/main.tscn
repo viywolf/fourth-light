@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bjv5tvhdfor05" path="res://scenes/chunks/chunk_5.tscn" id="10_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://h6h8ctg5gh38" path="res://scenes/chunks/chunk_4.tscn" id="10_trceg"]
 [ext_resource type="PackedScene" uid="uid://dln51m4qm872o" path="res://scenes/chunks/chunk_8.tscn" id="11_trceg"]
+[ext_resource type="Script" uid="uid://mkcae3g6wghq" path="res://scenes/features/interactions/interactable_objects/object_spawner.gd" id="12_trceg"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -89,6 +90,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
 
 [node name="Chunk8" parent="World/ChunksPlaceholder" unique_id=1196025554 instance=ExtResource("11_trceg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 24)
+
+[node name="ObjectSpawner" type="Node3D" parent="World" unique_id=2012987707 groups=["saveables"]]
+script = ExtResource("12_trceg")
 
 [node name="SetChunkPositionInEditor" type="Node" parent="." unique_id=64842817]
 script = ExtResource("7_85g3d")

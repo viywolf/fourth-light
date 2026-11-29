@@ -45,8 +45,14 @@ func interact() -> void:
 		var matching_nodes: Array[Node] = ItemInteractions.find_item_node_from_id(body_interacted_with)
 		for node: Node3D in matching_nodes:
 			if node.get("is_interactable") == true:
-				# If the interaction method return true (sucessful)
+				# If the interaction method return true, delete the button
+				# (one time interact)
 				if node.do_interaction() == true:
+					delete_interactable_button(body_interacted_with)
+				# Else if its false, keep the button on screen
+				# Multi interact or failed somehow
+				else:
+					pass
 					delete_interactable_button(body_interacted_with)
 			else:
 				node.queue_free()
@@ -77,6 +83,7 @@ func delete_interactable_button(object_id: String) -> void:
 	for child in buttons_container.get_children():
 		if child.object_id == object_id:
 			child.queue_free()
+			return
 	
 
 func set_button_active(button_no: int) -> void:

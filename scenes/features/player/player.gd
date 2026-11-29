@@ -363,7 +363,7 @@ func save() -> Dictionary:
 
 
 func load_data() -> void:
-	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)
+	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
 	for key in data.keys():
 		match key:
 			"position_x":

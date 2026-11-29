@@ -7,12 +7,12 @@ Save code template
 func save() -> Dictionary:
 	return {
 		"filename": self.scene_file_path,
-		"blah_property": "sajdlas",
+		"blah_property": 5,
 	}
 
 
 func load_data() -> void:
-	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)
+	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
 	for key in data.keys():
 		match key:
 			"blah_property":
@@ -32,9 +32,16 @@ func save_game() -> void:
 	
 	for node: Node in save_nodes:
 		if node.has_method("save"):
-			var node_data: Dictionary = node.call("save")
-			var json_string: String = JSON.stringify(node_data)
-			save_file.store_line(json_string)
+			var node_data = node.call("save")
+			if node_data is Array:
+				for i in range(node_data.size()):
+					var json_string: String = JSON.stringify(node_data[i])
+					save_file.store_line(json_string)
+			elif node_data is Dictionary:
+				var json_string: String = JSON.stringify(node_data)
+				save_file.store_line(json_string)
+			else:
+				printerr("Invalid save() return on " + str(node))
 		else:
 			printerr("Node " + str(node) + " in saveables group does not have save() method")
 			
@@ -47,12 +54,12 @@ func load_game() -> void:
 	Settings.load_data()
 	
 	
-func get_save_data(scene_path: String = "") -> Dictionary:
-	var save_data: Dictionary
+func get_save_data(scene_path: String = "") -> Array[Dictionary]:
+	var save_data: Array[Dictionary] = [{}]
 	
 	if FileAccess.file_exists(SAVE_FILE_PATH) == false:
 		print("No save file exists")
-		return {}
+		return save_data
 		
 	var save_file = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
 	while save_file.get_position() < save_file.get_length():
@@ -68,13 +75,9 @@ func get_save_data(scene_path: String = "") -> Dictionary:
 		
 		# If the data corresponding to the scene path has been found
 		if node_data.has("filename") and node_data.get("filename") == scene_path:
-			return node_data
-		
-		#print(node_data)
+			save_data.push_back(node_data)
 		
 	return save_data
-
-# TODO: when resetting save the chunk loading stuff only loads one tile
 
 func reset_save_data() -> void:
 	DirAccess.remove_absolute(SAVE_FILE_PATH)

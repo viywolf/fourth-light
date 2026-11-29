@@ -5,7 +5,6 @@ func on_item_taken(item: MoveableInteractableObject) -> void:
 	# It should already be an item that is takable based 
 	# in the dialogue_bubble script
 	
-	print("asjfaflk")
 	if item.object_type == "apple":
 		update_condition("has_given_apple", true)
 		ItemInteractions.delete_held_item(item)

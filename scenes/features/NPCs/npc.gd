@@ -58,7 +58,7 @@ func save() -> Dictionary:
 
 
 func load_data() -> void:
-	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)
+	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
 	for key in data.keys():
 		if conditions.get(key) != null:
 			conditions[key] = data[key]

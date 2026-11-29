@@ -41,7 +41,7 @@ func get_volume(volume_type: int) -> float:
 
 func save() -> Dictionary:
 	return {
-		"filename": self.scene_file_path,
+		"filename": "settings",
 		"main_volume": get_volume(MAIN_VOLUME),
 		"music_volume": get_volume(MUSIC_VOLUME),
 		"sfx_volume": get_volume(SFX_VOLUME),
@@ -53,7 +53,7 @@ func save() -> Dictionary:
 
 
 func load_data() -> void:
-	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)
+	var data: Dictionary = SaveFile.get_save_data("settings")[0]
 	for key in data.keys():
 		match key:
 			"main_volume":

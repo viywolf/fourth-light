@@ -160,3 +160,23 @@ shape = SubResource("ConcavePolygonShape3D_g2iec")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AppleTree/Area3D" unique_id=1836788499]
 shape = SubResource("ConcavePolygonShape3D_g2iec")
+
+[node name="SpawnPositions" type="Node3D" parent="AppleTree" unique_id=177246767]
+
+[node name="Node3D" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=881791639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.373879, 3.7434478, -1.0090652)
+
+[node name="Node3D2" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=1682276518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.782754, 3.7434478, 1.1380639)
+
+[node name="Node3D3" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=315026061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5450759, 4.423211, 1.1380639)
+
+[node name="Node3D4" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=1029304054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.720191, 4.423211, -0.36587143)
+
+[node name="Node3D5" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=1114312202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.720191, 4.886325, -1.6624141)
+
+[node name="Node3D6" type="Node3D" parent="AppleTree/SpawnPositions" unique_id=1625396309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059690714, 4.886325, -1.9918251)
