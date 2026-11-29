@@ -24,6 +24,6 @@ func shake_tree() -> void:
 
 func spawn_new_apple() -> void:
 	var new_apple: RigidBody3D = apple_scene.instantiate()
-	new_apple.add_to_group("saveables")
+	new_apple.add_to_group("interactables")
 	get_parent().add_sibling(new_apple)
 	new_apple.global_position = $SpawnPositions.get_children().pick_random().global_position

@@ -5,6 +5,7 @@ var is_pause_screen_active := false
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("escape") and is_pause_screen_active == false:
+		SaveFile.save_game()
 		var new_pause_screen: Node = pause_screen_scene.instantiate()
 		new_pause_screen.closed.connect(pause_screen_closed)
 		self.add_child(new_pause_screen)

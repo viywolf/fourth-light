@@ -54,6 +54,7 @@ func save() -> Dictionary:
 
 func load_data() -> void:
 	var data: Dictionary = SaveFile.get_save_data("settings")[0]
+	print(SaveFile.get_save_data("settings"))
 	for key in data.keys():
 		match key:
 			"main_volume":

@@ -55,7 +55,7 @@ func load_game() -> void:
 	
 	
 func get_save_data(scene_path: String = "") -> Array[Dictionary]:
-	var save_data: Array[Dictionary] = [{}]
+	var save_data: Array[Dictionary] = []
 	
 	if FileAccess.file_exists(SAVE_FILE_PATH) == false:
 		print("No save file exists")
@@ -77,7 +77,11 @@ func get_save_data(scene_path: String = "") -> Array[Dictionary]:
 		if node_data.has("filename") and node_data.get("filename") == scene_path:
 			save_data.push_back(node_data)
 		
+	if save_data.size() == 0:
+		save_data.push_back({})
+		
 	return save_data
 
 func reset_save_data() -> void:
 	DirAccess.remove_absolute(SAVE_FILE_PATH)
+	print(FileAccess.file_exists(SAVE_FILE_PATH))

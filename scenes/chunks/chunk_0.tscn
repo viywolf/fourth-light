@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://xh2vqxw4piwn"]
 
-[ext_resource type="PackedScene" uid="uid://bqh7ipo6hhv5j" path="res://scenes/features/interactions/interactable_objects/apple.tscn" id="2_sl20f"]
 [ext_resource type="PackedScene" uid="uid://dvmwut0pe7lpr" path="res://scenes/features/NPCs/npc.tscn" id="3_xbb4i"]
 [ext_resource type="Script" uid="uid://bftfc2u2cd4yf" path="res://scenes/features/NPCs/mabel.gd" id="4_0v6ml"]
 [ext_resource type="Script" uid="uid://33p0yramfgc7" path="res://scenes/features/dialogue/dialogue_message.gd" id="5_scw63"]
@@ -124,9 +123,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.004917, -5.6047316)
 visible = false
 text = "Welcome to the chunk testing stage. As you walk around you will be able to see chunks spawning in and out. Modify the settings by pressing ESC to see different behaviour."
 autowrap_mode = 3
-
-[node name="Apple" parent="." unique_id=1599145213 instance=ExtResource("2_sl20f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7632413, 3.0159485, 0)
 
 [node name="Mabel" parent="." unique_id=528715837 groups=["interactables", "saveables"] instance=ExtResource("3_xbb4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2778683, 0, -3.991065)
