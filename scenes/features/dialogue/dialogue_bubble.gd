@@ -87,7 +87,6 @@ func start_dialogue(current_dialogue_index: int = 0) -> void:
 			break
 			
 		if dialogue_cancelled:
-			print("cancelled")
 			dialogue_cancelled = false
 			reveal_text(player_left_message)
 			break
@@ -100,7 +99,6 @@ func start_dialogue(current_dialogue_index: int = 0) -> void:
 	GameStatus.is_talking_to_npc = false
 	dialogue_finished.emit()
 	
-	# or maybe hide it instead
 	self.queue_free()
 
 
@@ -143,11 +141,9 @@ func wait_for_response(message: String, text_speed: String, options: Array[Strin
 	while option_chosen == -1:
 		await get_tree().process_frame
 	if option_chosen == 0:
-		print("bye")
 		cancel_dialogue()
 		return -1
 	else:
-		print("chose option " + str(option_chosen))
 		return options_next_dialogue[option_chosen - 1]
 
 
@@ -157,7 +153,6 @@ func choose_option(option_index: int) -> void:
 
 
 func cancel_dialogue() -> void:
-	print("cancel dialogue function")
 	dialogue_cancelled = true
 	delete_option_select_buttons()
 	if option_chosen == -1:

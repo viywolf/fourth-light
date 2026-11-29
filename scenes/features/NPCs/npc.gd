@@ -80,4 +80,4 @@ func _on_talk_area_body_exited(body: Node3D) -> void:
 
 func _on_dialogue_finished() -> void:
 	if is_player_in_range:
-		PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(npc_name, str(self))
+		PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(npc_name, str(self), "NPC")

@@ -4,7 +4,9 @@ extends NPC
 func on_item_taken(item: MoveableInteractableObject) -> void:
 	# It should already be an item that is takable based 
 	# in the dialogue_bubble script
-	if item.object_type == "ball":
+	
+	print("asjfaflk")
+	if item.object_type == "apple":
 		update_condition("has_given_apple", true)
 		ItemInteractions.delete_held_item(item)
 
@@ -13,8 +15,8 @@ func check_conditions() -> void:
 	for condition in conditions:
 		if condition == "is_holding_apple":
 			var is_condition_true := false
-			var balls = ItemInteractions.find_item_node_from_type("ball")
-			for item in balls:
+			var apples = ItemInteractions.find_item_node_from_type("apple")
+			for item in apples:
 				if ItemInteractions.held_item == item:
 					conditions["is_holding_apple"] = true
 					is_condition_true = true
