@@ -85,6 +85,23 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 text = "Template Chunk"
 font_size = 200
 
+[node name="Chunk12" type="Node3D" parent="World/ChunksPlaceholder" unique_id=1372798735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ChunksPlaceholder/Chunk12" unique_id=753571992]
+mesh = SubResource("PlaneMesh_7fgmp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/ChunksPlaceholder/Chunk12" unique_id=1489459827]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ChunksPlaceholder/Chunk12/StaticBody3D" unique_id=882346998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_8kxrq")
+
+[node name="Label3D" type="Label3D" parent="World/ChunksPlaceholder/Chunk12" unique_id=1519716329]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+text = "Template Chunk"
+font_size = 200
+
 [node name="Chunk5" parent="World/ChunksPlaceholder" unique_id=170265443 instance=ExtResource("10_eb6dy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
 
@@ -94,6 +111,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 24)
 [node name="ObjectSpawner" type="Node3D" parent="World" unique_id=2012987707 groups=["saveables"]]
 script = ExtResource("12_trceg")
 
-[node name="SetChunkPositionInEditor" type="Node" parent="." unique_id=64842817]
+[node name="SetChunkPositionInEditor" type="Node" parent="." unique_id=64842817 node_paths=PackedStringArray("node_to_change")]
 script = ExtResource("7_85g3d")
-chunk_number = 8
+node_to_change = NodePath("../World/ChunksPlaceholder/Chunk12")
+chunk_number = 12

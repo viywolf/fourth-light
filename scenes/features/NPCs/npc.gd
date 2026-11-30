@@ -74,7 +74,6 @@ func _on_talk_area_body_exited(body: Node3D) -> void:
 		is_player_in_range = false
 		did_player_just_leave = true
 		if current_dialogue_bubble != null:
-			print("npc cancel")
 			current_dialogue_bubble.cancel_dialogue()
 
 

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cjek3hnslh0ng"]
+
+[ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="1_pig7j"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
+size = Vector2(16, 16)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g2iec"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o6xl0"]
+noise = SubResource("FastNoiseLite_g2iec")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hx6wk"]
+render_priority = 0
+shader = ExtResource("1_pig7j")
+shader_parameter/colour = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/colour2 = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_o6xl0")
+shader_parameter/noiseScale = 20.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8kxrq"]
+size = Vector3(16, 2, 16)
+
+[node name="Chunk12" type="Node3D" unique_id=217654621]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061174509]
+mesh = SubResource("PlaneMesh_7fgmp")
+surface_material_override/0 = SubResource("ShaderMaterial_hx6wk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1678029811]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1170223551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_8kxrq")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=456453822]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+text = "Chunk 12"
+font_size = 200

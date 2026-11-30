@@ -47,8 +47,6 @@ func _physics_process(_delta: float) -> void:
 		add_chunk(ChunkInformation.get_position_in_chunks(player_pos))
 		load_chunks(ChunkInformation.get_position_in_chunks(player_pos), ChunkInformation.chunk_load_radius)
 	prev_player_pos = player_pos
-	
-	#%PlayerChunkPosLabel.text = str(get_position_in_chunks(player_pos))
 
 
 func add_chunk(chunk_id: Vector2i) -> void:
@@ -58,6 +56,9 @@ func add_chunk(chunk_id: Vector2i) -> void:
 		and ResourceLoader.exists(ChunkInformation.all_chunks[ChunkInformation.get_cantor_int_from_pair(chunk_id)]):
 			new_chunk = load(ChunkInformation.all_chunks[ChunkInformation.get_cantor_int_from_pair(chunk_id)]).instantiate()
 	else:
+		# TODO: Why doesn't this work
+		if ChunkInformation.get_cantor_int_from_pair(chunk_id) == 12:
+			print(ChunkInformation.get_cantor_int_from_pair(chunk_id))
 		new_chunk = chunk.duplicate()
 		new_chunk.get_child(0).text = str(chunk_id) + "\n" + str(ChunkInformation.get_cantor_int_from_pair(chunk_id))
 		

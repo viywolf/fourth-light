@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var buttons_container: Container = $ScrollContainer/HBoxContainer/ButtonsContainer
 
 var current_button_selected: int = 0
+var current_held_item_id: String = ""
 
 func _process(_delta: float) -> void:
 	if buttons_container.get_child_count() == 0:
@@ -14,6 +15,10 @@ func _process(_delta: float) -> void:
 	
 	if ItemInteractions.is_holding_item == true:
 		$ReleaseLabel.prompt()
+		
+	if ItemInteractions.held_item == null and current_held_item_id != "":
+		ItemInteractions.is_holding_item = false
+		delete_interactable_button(current_held_item_id)
 		
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -32,7 +37,6 @@ func _input(event: InputEvent) -> void:
 			return
 		current_button_selected = posmod(current_button_selected, buttons_container.get_child_count())
 		set_button_active(current_button_selected)
-			
 
 
 func interact() -> void:
@@ -77,13 +81,20 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 	buttons_container.add_child(new_button)
 	if buttons_container.get_child_count() == 1:
 		set_button_active(0)
+		
+	current_held_item_id = object_id
 	
 	
 func delete_interactable_button(object_id: String) -> void:
+	if current_held_item_id == "":
+		return
+	
 	for child in buttons_container.get_children():
 		if child.object_id == object_id:
 			child.queue_free()
 			return
+	
+	current_held_item_id = ""
 	
 
 func set_button_active(button_no: int) -> void:

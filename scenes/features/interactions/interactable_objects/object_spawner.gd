@@ -27,10 +27,7 @@ func save() -> Array[Dictionary]:
 
 func load_data() -> void:
 	var data: Array[Dictionary] = SaveFile.get_save_data("res://scenes/features/interactions/interactable_objects/apple.tscn")
-	print("Object spawner: ")
-	print(data)
 	for dict: Dictionary in data:
-		print(dict)
 		if dict.has("id") == false:
 			continue
 		var new_apple: MoveableInteractableObject = apple_scene.instantiate()

@@ -22,7 +22,10 @@ func _process(delta: float) -> void:
 			throw_progress_bar.update_progress_bar(time_drop_held / ItemInteractions.MAX_DROP_HOLD_TIME)
 			if ItemInteractions.is_holding_item:
 				throw_progress_bar.show()
+			else:
+				throw_progress_bar.hide()
 		else:
 			printerr("No prograss bar availiable for throwing. (Player: Held Objects)")
 	else:
 		time_drop_held = 0
+		

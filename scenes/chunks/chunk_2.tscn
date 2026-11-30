@@ -6,6 +6,19 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g2iec"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o6xl0"]
+noise = SubResource("FastNoiseLite_g2iec")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hx6wk"]
+render_priority = 0
+shader = ExtResource("1_guq1r")
+shader_parameter/colour = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/colour2 = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_o6xl0")
+shader_parameter/noiseScale = 20.0
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kxrq"]
 size = Vector3(16, 2, 16)
 
@@ -14,7 +27,7 @@ size = Vector2(10, 10)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_sip8a"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o6xl0"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4b7uh"]
 noise = SubResource("FastNoiseLite_sip8a")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cv3r"]
@@ -22,7 +35,7 @@ render_priority = 0
 shader = ExtResource("1_guq1r")
 shader_parameter/colour = Color(0.63872033, 0.68965715, 0.3445679, 1)
 shader_parameter/colour2 = Color(0.105440564, 0.25621927, 0.27940604, 1)
-shader_parameter/noise = SubResource("NoiseTexture2D_o6xl0")
+shader_parameter/noise = SubResource("NoiseTexture2D_4b7uh")
 shader_parameter/noiseScale = 20.0
 
 [sub_resource type="MultiMesh" id="MultiMesh_guq1r"]
@@ -35,6 +48,7 @@ buffer = PackedFloat32Array(-0.7490972, -0.02858773, -0.6633531, -0.09357351, -0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061174509]
 mesh = SubResource("PlaneMesh_7fgmp")
+surface_material_override/0 = SubResource("ShaderMaterial_hx6wk")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1678029811]
 
