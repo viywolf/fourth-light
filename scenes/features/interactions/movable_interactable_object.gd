@@ -43,6 +43,10 @@ func _physics_process(_delta: float) -> void:
 		set_rigid_body_velocity(false)
 	else:
 		set_rigid_body_velocity(true)
+		
+	if self.global_position.y < -100:
+		print("Dieiieeeee")
+		queue_free()
 
 ## Saves and clears angular/linear velocity or sets it
 func set_rigid_body_velocity(on: bool) -> void:

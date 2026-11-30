@@ -99,5 +99,6 @@ func _on_reset_save_button_pressed() -> void:
 
 
 func _close_this_menu() -> void:
-	SaveFile.save_game()
+	if is_instance_valid(PlayerInformation.player):
+		SaveFile.save_game()
 	queue_free()

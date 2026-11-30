@@ -25,6 +25,9 @@ func pick_up_item(item: Node) -> bool:
 	item.position = Vector3.ZERO
 	item.is_interactable = false
 	held_item = item
+	
+	#PlayerInformation.player_controller.get_node("InteractionUI").delete_interactable_button(str(held_item))
+	
 	return true
 
 func drop_item(item: Node, time_held: float) -> void:

@@ -7,8 +7,6 @@ extends StaticInteractableBody
 
 func do_interaction() -> bool:
 	shake_tree()
-	# Make the id more unique so when its removed it doesnt remove all of them
-	PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(self.object_id + str(Time.get_unix_time_from_system()), str(self), self.object_type)
 	return false
 
 
@@ -19,7 +17,14 @@ func shake_tree() -> void:
 	tween.tween_property(self, "scale", Vector3(0.98, 1.1, 0.98), 0.25)
 	tween.tween_property(self, "scale", Vector3(1.1, 0.98, 1.1), 0.15)
 	tween.tween_property(self, "scale", Vector3(1, 1, 1), 0.2)
-	spawn_new_apple()
+	
+	if apples_left > 0:
+		spawn_new_apple()
+		apples_left -= 1
+		
+	await tween.finished
+	PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(self.object_id, str(self), self.object_type)
+	
 
 
 func spawn_new_apple() -> void:

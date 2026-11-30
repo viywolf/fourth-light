@@ -100,6 +100,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if GameStatus.is_paused:
 		return
+		
 	# Get basic inputs
 	raw_input = Input.get_vector("left", "right", "forward", "backward")
 	var local_forward: Vector3 = %Camera.global_basis.z
@@ -109,6 +110,9 @@ func _physics_process(delta: float) -> void:
 	movement_direction = (local_forward * raw_input.y) + (local_right * raw_input.x)
 	yaw_difference = previous_yaw - self.rotation.y
 	previous_yaw = self.rotation.y
+	
+	if self.global_position.y < -12345:
+		self.global_position.y = 150
 	
 	# Gliding
 	

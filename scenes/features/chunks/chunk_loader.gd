@@ -130,10 +130,13 @@ func load_chunks(center_position: Vector2, chunk_radius: int) -> void:
 	# Remove chunks that have not been loaded in the main loader loop
 	for key in checked_chunks.keys():
 		# If it was not checked this loop
+		var does_not_exist_remove_nodes_count: int = 0
 		if checked_chunks[key] == false:
 			# and it exists
 			if get_node_or_null(str(key)) != null:
 				get_node(str(key)).process_mode = Node.PROCESS_MODE_DISABLED
 			else:
-				print("tried to remove " + str(key) + " but it didnt exist")
+				does_not_exist_remove_nodes_count += 1
+		if does_not_exist_remove_nodes_count > 0:
+			print("tried to remove " + str(does_not_exist_remove_nodes_count) + " nodes but it didnt exist")
 	

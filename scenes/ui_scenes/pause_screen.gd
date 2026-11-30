@@ -20,7 +20,6 @@ func _on_continue_button_pressed() -> void:
 	for node in get_tree().get_nodes_in_group("ui"):
 		node.show()
 	self.queue_free()
-	
 
 
 func _on_settings_button_pressed() -> void:
@@ -30,4 +29,6 @@ func _on_settings_button_pressed() -> void:
 
 
 func _on_menu_button_pressed() -> void:
+	if is_instance_valid(PlayerInformation.player):
+		SaveFile.save_game()
 	GlobalLoader.change_scene("res://scenes/ui_scenes/title_screen.tscn")

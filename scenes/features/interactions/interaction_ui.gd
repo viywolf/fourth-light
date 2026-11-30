@@ -18,7 +18,6 @@ func _process(_delta: float) -> void:
 		
 	if ItemInteractions.held_item == null and current_held_item_id != "":
 		ItemInteractions.is_holding_item = false
-		delete_interactable_button(current_held_item_id)
 		
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -42,7 +41,7 @@ func _input(event: InputEvent) -> void:
 func interact() -> void:
 	if current_button_selected < buttons_container.get_child_count():
 		var button_chosen: Button = buttons_container.get_child(current_button_selected)
-		if button_chosen.custom_info != null and button_chosen.object_type == "dialogue":
+		if button_chosen.get("custom_info") != null and button_chosen.object_type == "dialogue":
 			var cur_dialogue: Node3D = Dialogue.current_dialogue
 			cur_dialogue.choose_option(button_chosen.custom_info)
 		var body_interacted_with: String = buttons_container.get_child(current_button_selected).object_id
@@ -69,6 +68,7 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 		return
 	if GameStatus.is_talking_to_npc and object_type.to_upper() == "NPC":
 		return
+	print(object_id)
 	var new_button: Control = interactable_select_button.instantiate()
 	new_button.change_text(object_type.capitalize())
 	if object_type == "dialogue":
@@ -86,13 +86,9 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 	
 	
 func delete_interactable_button(object_id: String) -> void:
-	if current_held_item_id == "":
-		return
-	
 	for child in buttons_container.get_children():
 		if child.object_id == object_id:
 			child.queue_free()
-			return
 	
 	current_held_item_id = ""
 	

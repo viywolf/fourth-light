@@ -10,4 +10,5 @@ func _ready() -> void:
 
 
 func _on_timeout() -> void:
-	SaveFile.save_game()
+	if is_instance_valid(PlayerInformation.player):
+		SaveFile.save_game()
