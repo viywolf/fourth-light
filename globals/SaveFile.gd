@@ -60,6 +60,7 @@ func get_save_data(scene_path: String = "") -> Array[Dictionary]:
 	
 	if FileAccess.file_exists(SAVE_FILE_PATH) == false:
 		print("No save file exists")
+		save_data.push_back({})
 		return save_data
 		
 	var save_file = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)

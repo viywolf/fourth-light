@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bossh4x2dy1v8"]
+
+[ext_resource type="Script" uid="uid://bo5mk86x1xt4x" path="res://scenes/features/player_customisation/player_customisation.gd" id="1_ii7g8"]
+
+[node name="PlayerCustomisation" type="CanvasLayer" unique_id=305866814]
+script = ExtResource("1_ii7g8")
+
+[node name="Control" type="Control" parent="." unique_id=481113381]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=133705854]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Spacer" type="Control" parent="Control/HBoxContainer" unique_id=528573545]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer" unique_id=1371740240]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CustomiseCamera" type="Camera3D" parent="." unique_id=1316954229]
+current = true

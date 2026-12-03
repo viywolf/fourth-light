@@ -97,6 +97,17 @@ func _ready() -> void:
 	load_data()
 
 
+# TODO Temp for testing scene, delete later
+var scene: Node
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_up"):
+		scene = (load("res://scenes/features/player_customisation/player_customisation.tscn").instantiate())
+		add_child(scene)
+	if Input.is_action_just_pressed("ui_down"):
+		if scene != null:
+			scene.queue_free()
+
+
 func _physics_process(delta: float) -> void:
 	if GameStatus.is_paused:
 		return
