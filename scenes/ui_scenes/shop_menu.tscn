@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dt3w4p02oxhil"]
+
+[node name="ShopMenu" type="Control" unique_id=1220107168]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ShopItemsContainer" type="Panel" parent="." unique_id=1701516395]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 29.0
+offset_right = 1108.0
+offset_bottom = 606.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ShopItemsContainer" unique_id=177525192]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopItemsContainer/ScrollContainer" unique_id=1992151411]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ShopItemsContainer/ScrollContainer/VBoxContainer" unique_id=486058206]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="ShopItemsContainer/ScrollContainer/VBoxContainer" unique_id=723747968]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1280020104]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button2" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=213777550]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button3" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=754702145]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button4" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=520586533]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button5" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1280727109]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button6" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1960107969]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button7" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1402853208]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button8" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=150175183]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button9" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=398964533]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button10" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=783523421]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button11" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1139225164]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button12" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=559530088]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button13" type="Button" parent="ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=596258674]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="ItemInformationContainer" type="Panel" parent="." unique_id=846271028]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 449.0
+offset_right = 585.0
+offset_bottom = 610.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ItemInformationContainer" unique_id=750859367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="ItemInformationContainer/HBoxContainer" unique_id=142084031]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemInformationContainer/HBoxContainer" unique_id=94164560]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1692896623]
+layout_mode = 2
+text = "Item name : Item Cost"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1244153202]
+layout_mode = 2
+text = "Item description here this is a very item item that does stuff probably"
+autowrap_mode = 3
