@@ -35,3 +35,7 @@ Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the 
 - Dialogue system (includes branching dialogue, conditional dialogue, and interrupted dialogue)
 - More animations (jump + swim)
 - New music
+
+### Week 6
+- Save system
+- Interactable object spawner (apple tree)
