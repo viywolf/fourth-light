@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+var is_movement_disabled: bool = false
+
 var player_model_animation_player: AnimationPlayer
 var playing_jump_anim: bool = false
 
@@ -98,18 +100,22 @@ func _ready() -> void:
 
 
 # TODO Temp for testing scene, delete later
-var scene: Node
+var scene: Node = null
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_up"):
-		scene = (load("res://scenes/features/player_customisation/player_customisation.tscn").instantiate())
-		add_child(scene)
+		if scene == null:
+			scene = (load("res://scenes/features/player_customisation/player_customisation.tscn").instantiate())
+			add_child(scene)
 	if Input.is_action_just_pressed("ui_down"):
 		if scene != null:
-			scene.queue_free()
+			scene.delete_self()
 
 
 func _physics_process(delta: float) -> void:
 	if GameStatus.is_paused:
+		return
+		
+	if is_movement_disabled:
 		return
 		
 	# Get basic inputs

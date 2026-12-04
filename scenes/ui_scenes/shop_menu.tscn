@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://dt3w4p02oxhil"]
 
+[ext_resource type="Script" uid="uid://c7h88iygy4jih" path="res://scenes/ui_scenes/shop_menu.gd" id="1_tif0i"]
+
 [node name="ShopMenu" type="Control" unique_id=1220107168]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_tif0i")
+
+[node name="CoinsLabel" type="Label" parent="." unique_id=521767514]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 11.0
+offset_right = 83.0
+offset_bottom = 42.0
+text = "Coins"
 
 [node name="ShopItemsContainer" type="Panel" parent="." unique_id=1701516395]
 layout_mode = 0
@@ -134,3 +145,6 @@ autowrap_mode = 3
 layout_mode = 2
 text = "Item description here this is a very item item that does stuff probably"
 autowrap_mode = 3
+
+[node name="CustomCamera" type="Camera3D" parent="." unique_id=1278810492]
+current = true

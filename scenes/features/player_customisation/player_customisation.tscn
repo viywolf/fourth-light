@@ -11,18 +11,136 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=133705854]
+[node name="InventoryItemsContainer" type="Panel" parent="Control" unique_id=1510422795]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 616.0
+offset_top = 29.0
+offset_right = 1108.0
+offset_bottom = 606.0
 
-[node name="Spacer" type="Control" parent="Control/HBoxContainer" unique_id=528573545]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/InventoryItemsContainer" unique_id=1824544674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/InventoryItemsContainer/ScrollContainer" unique_id=239247246]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer" unique_id=768161242]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer" unique_id=1424008715]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=914952973]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button2" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1086513053]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button3" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1746128087]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button4" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=824343164]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button5" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=224433151]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button6" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1952101630]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button7" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=2050305449]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button8" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1646136711]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button9" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1227833849]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button10" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1936865580]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button11" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=726278835]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button12" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=923585959]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="Button13" type="Button" parent="Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer" unique_id=1626931969]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "Item 1"
+
+[node name="ItemInformationContainer" type="Panel" parent="Control" unique_id=481542697]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 449.0
+offset_right = 585.0
+offset_bottom = 610.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/ItemInformationContainer" unique_id=2057474401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/ItemInformationContainer/HBoxContainer" unique_id=13584715]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ItemInformationContainer/HBoxContainer" unique_id=2105168320]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="Panel" parent="Control/HBoxContainer" unique_id=1371740240]
+[node name="Label" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1162416713]
 layout_mode = 2
-size_flags_horizontal = 3
+text = "Item name"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1699480937]
+layout_mode = 2
+text = "Item description here this is a very item item that does stuff probably"
+autowrap_mode = 3
 
 [node name="CustomiseCamera" type="Camera3D" parent="." unique_id=1316954229]
 current = true
