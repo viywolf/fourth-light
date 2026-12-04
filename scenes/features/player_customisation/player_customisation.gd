@@ -1,6 +1,8 @@
 extends CanvasLayer
 
 @onready var customise_camera: Camera3D = $CustomiseCamera
+@onready var grid_container: GridContainer = $Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer
+
 
 var is_initial_camera_animation_complete: bool = false
 
@@ -11,12 +13,9 @@ func _ready() -> void:
 	player = PlayerInformation.player
 	player.is_movement_disabled = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-
-func _physics_process(delta: float) -> void:
-	if is_initial_camera_animation_complete:
-		position_camera()
-
+	fill_wearable_items_slots()
+	do_starting_camera_animation()
+	
 
 func delete_self() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -24,14 +23,37 @@ func delete_self() -> void:
 	queue_free()
 
 
-func position_camera() -> void:
-	#customise_camera.global_basis.z = player.global_basis.z
-	customise_camera.global_position = player.global_position
-	customise_camera.global_position.x += 0.5
-	customise_camera.global_position.y += 0.3
-	customise_camera.global_position.z += 1
+func do_starting_camera_animation() -> void:
+	customise_camera.global_transform = get_viewport().get_camera_3d().global_transform
+	customise_camera.make_current()
 	
-	# Position player
+	var tween := get_tree().create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_ELASTIC)
 	
-	player.global_rotation.y = (PI/4)
+	tween.tween_property(customise_camera, "global_position", get_camera_position(), 2)
+	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 2)
+	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 2)
 	
+	player.play_animation_idle()
+	
+	is_initial_camera_animation_complete = true
+
+
+
+func get_camera_position() -> Vector3:
+	var target_pos: Vector3 =  player.global_position
+	target_pos.x += 0.5
+	target_pos.y += 0.3
+	target_pos.z += 1
+	
+	return target_pos
+	
+	
+
+func fill_wearable_items_slots() -> void:
+	for i in range(PlayerInformation.wearable_items.size()):
+		var cur_item: String = PlayerInformation.wearable_items[i]
+		var new_button := Button.new()
+		new_button.text = cur_item
+		grid_container.add_child(new_button)
