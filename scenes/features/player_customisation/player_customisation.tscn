@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bossh4x2dy1v8"]
 
 [ext_resource type="Script" uid="uid://bo5mk86x1xt4x" path="res://scenes/features/player_customisation/player_customisation.gd" id="1_ii7g8"]
+[ext_resource type="FontFile" uid="uid://peufdarlaghy" path="res://assets/ui/fonts/Capriola-Regular.ttf" id="2_abavv"]
 
 [node name="PlayerCustomisation" type="CanvasLayer" unique_id=305866814]
 script = ExtResource("1_ii7g8")
@@ -41,6 +42,7 @@ layout_mode = 2
 columns = 3
 
 [node name="ItemInformationContainer" type="Panel" parent="Control" unique_id=481542697]
+visible = false
 layout_mode = 0
 offset_left = 39.0
 offset_top = 449.0
@@ -59,22 +61,31 @@ offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Control/ItemInformationContainer/HBoxContainer" unique_id=13584715]
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/ItemInformationContainer/HBoxContainer" unique_id=2105168320]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1162416713]
+[node name="NameLabel" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1162416713]
 layout_mode = 2
 text = "Item name"
 autowrap_mode = 3
 
-[node name="Label2" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1699480937]
+[node name="DescLabel" type="Label" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer" unique_id=1699480937]
 layout_mode = 2
 text = "Item description here this is a very item item that does stuff probably"
 autowrap_mode = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/ItemInformationContainer/HBoxContainer" unique_id=2014669008]
+layout_mode = 2
+
+[node name="PreviewTextureRect" type="TextureRect" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer2" unique_id=13584715]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+
+[node name="WearButton" type="Button" parent="Control/ItemInformationContainer/HBoxContainer/VBoxContainer2" unique_id=276444131]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_abavv")
+theme_override_font_sizes/font_size = 24
+text = "Wear"
 
 [node name="CustomiseCamera" type="Camera3D" parent="." unique_id=1316954229]

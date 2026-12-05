@@ -3,6 +3,12 @@ extends CanvasLayer
 @onready var customise_camera: Camera3D = $CustomiseCamera
 @onready var grid_container: GridContainer = $Control/InventoryItemsContainer/ScrollContainer/VBoxContainer/GridContainer
 
+@onready var item_information_container: Panel = $Control/ItemInformationContainer
+@onready var name_label: Label = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer/NameLabel
+@onready var desc_label: Label = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer/DescLabel
+@onready var preview_texture_rect: TextureRect = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer2/PreviewTextureRect
+@onready var wear_button: Button = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer2/WearButton
+
 
 var is_initial_camera_animation_complete: bool = false
 
@@ -57,14 +63,24 @@ func fill_wearable_items_slots() -> void:
 		var new_button := Button.new()
 		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
 		
-		#someting = cur_item[PlayerInformation.WearableItems.DESCRIPTION]
-		
 		new_button.size_flags_horizontal = Control.SIZE_FILL
 		new_button.size_flags_vertical = Control.SIZE_FILL
 		
-		new_button.pressed.connect(wear_item.bind(cur_item[PlayerInformation.WearableItems.POSITION], cur_item[PlayerInformation.WearableItems.FILE]))
+		new_button.custom_minimum_size = Vector2(140, 140)
+		
+		new_button.pressed.connect(show_item_information.bind(cur_item))
 		
 		grid_container.add_child(new_button)
+
+
+func show_item_information(item_array: Array) -> void:
+	item_information_container.show()
+	
+	name_label.text = item_array[PlayerInformation.WearableItems.NAME]
+	desc_label.text = item_array[PlayerInformation.WearableItems.DESCRIPTION]
+	
+	wear_button.pressed.connect(wear_item.bind(item_array[PlayerInformation.WearableItems.POSITION], item_array[PlayerInformation.WearableItems.FILE]))
+
 
 ## Calls the wear_item function on player's WornItems node
 func wear_item(item_position: String, item_file: String) -> void:
