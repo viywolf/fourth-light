@@ -21,6 +21,7 @@ var acceleration: float = 25
 var deceleration: float = 50
 
 var last_move_direction: Vector3 = Vector3.BACK
+var last_travelled_position: Vector3
 
 #region - Jumping Variables
 
@@ -118,6 +119,8 @@ func _physics_process(delta: float) -> void:
 	if is_movement_disabled:
 		return
 		
+	last_travelled_position = self.global_position
+		
 	# Get basic inputs
 	raw_input = Input.get_vector("left", "right", "forward", "backward")
 	var local_forward: Vector3 = %Camera.global_basis.z
@@ -128,7 +131,7 @@ func _physics_process(delta: float) -> void:
 	yaw_difference = previous_yaw - self.rotation.y
 	previous_yaw = self.rotation.y
 	
-	if self.global_position.y < -12345:
+	if self.global_position.y < -50:
 		self.global_position.y = 150
 	
 	# Gliding
@@ -176,6 +179,12 @@ func _physics_process(delta: float) -> void:
 		glide_movement(delta)
 	else:
 		ground_movement(delta)
+		
+	# Rotation towards direction of movement
+	if movement_direction.length() > 0.2:
+		last_move_direction = movement_direction
+	var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
+	self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
 
 
 # Movement
@@ -244,11 +253,6 @@ func ground_movement(delta: float) -> void:
 		
 	move_and_slide()
 	
-	if movement_direction.length() > 0.2:
-		last_move_direction = movement_direction
-	var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
-	self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
-	
 
 func glide_movement(delta: float) -> void:
 	if is_on_floor():
@@ -288,6 +292,13 @@ func glide_movement(delta: float) -> void:
 	if is_equal_approx(self.velocity.y, -gravity):
 		stop_gliding()
 	move_and_slide()
+	
+	# This does a sort of jump for some reason
+	var x_pos: float = self.global_position.x - last_travelled_position.x
+	var y_pos: float = self.global_position.z - last_travelled_position.z
+	var angle_travelled_from_last_pos: float = atan(y_pos/x_pos)
+	print(angle_travelled_from_last_pos)
+	self.global_rotation.y = angle_travelled_from_last_pos
 	
 	
 func stop_gliding() -> void:
@@ -329,10 +340,6 @@ func swim_movement(delta: float) -> void:
 		
 	move_and_slide()
 	
-	if movement_direction.length() > 0.2:
-		last_move_direction = movement_direction
-	var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
-	self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
 
 
 # Animations

@@ -53,7 +53,20 @@ func get_camera_position() -> Vector3:
 
 func fill_wearable_items_slots() -> void:
 	for i in range(PlayerInformation.wearable_items.size()):
-		var cur_item: String = PlayerInformation.wearable_items[i]
+		var cur_item: Array = PlayerInformation.wearable_items[i]
 		var new_button := Button.new()
-		new_button.text = cur_item
+		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
+		
+		#someting = cur_item[PlayerInformation.WearableItems.DESCRIPTION]
+		
+		new_button.size_flags_horizontal = Control.SIZE_FILL
+		new_button.size_flags_vertical = Control.SIZE_FILL
+		
+		new_button.pressed.connect(wear_item.bind(cur_item[PlayerInformation.WearableItems.POSITION], cur_item[PlayerInformation.WearableItems.FILE]))
+		
 		grid_container.add_child(new_button)
+
+## Calls the wear_item function on player's WornItems node
+func wear_item(item_position: String, item_file: String) -> void:
+	print("Let's wear " + item_file + " at position " + item_position)
+	PlayerInformation.player.get_node("WornItems").wear_item(item_position, item_file)

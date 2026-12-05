@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c0kcdws2uubut"]
+
+[ext_resource type="PackedScene" uid="uid://ddb0ukbkle50l" path="res://assets/blender/exports/apple.glb" id="1_uoml0"]
+
+[node name="AppleHat" type="Node3D" unique_id=1503169108]
+
+[node name="apple" parent="." unique_id=1688884639 instance=ExtResource("1_uoml0")]

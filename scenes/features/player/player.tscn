@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dt52dmhtb4ooi" path="res://scenes/features/player/held_objects.gd" id="4_hccld"]
 [ext_resource type="Script" uid="uid://dtiyp1n45fygy" path="res://scenes/features/player/ledge_collider.gd" id="6_1xvir"]
 [ext_resource type="PackedScene" uid="uid://browmueo2tpdy" path="res://assets/blender/exports/player_v2.glb" id="7_dbc3n"]
+[ext_resource type="Script" uid="uid://bb0h4itd43e2d" path="res://scenes/features/player/worn_items.gd" id="7_lbei1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
 radius = 0.20751953
@@ -101,6 +102,14 @@ shape = SubResource("BoxShape3D_8vrlf")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IsLedging" unique_id=1373751947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0059127808, 0.12580872, 0.23893356)
 shape = SubResource("BoxShape3D_1xvir")
+
+[node name="WornItems" type="Node3D" parent="." unique_id=833008201]
+script = ExtResource("7_lbei1")
+
+[node name="WornItemsPositions" type="Node3D" parent="WornItems" unique_id=1198831513]
+
+[node name="Head" type="Node3D" parent="WornItems/WornItemsPositions" unique_id=1029668966]
+transform = Transform3D(1, 0, 0, 0, 0.96118903, 0.27589053, 0, -0.27589053, 0.96118903, 0, 0.6566912, 0.07117814)
 
 [connection signal="body_entered" from="InteractionArea" to="InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="InteractionArea" to="InteractionArea" method="_on_body_exited"]

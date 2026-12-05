@@ -51,7 +51,6 @@ func save_game() -> void:
 	save_file.store_line(settings_json_string)
 
 func load_game() -> void:
-	print(FileAccess.open(SAVE_FILE_PATH, FileAccess.READ))
 	Settings.load_data()
 	
 	
