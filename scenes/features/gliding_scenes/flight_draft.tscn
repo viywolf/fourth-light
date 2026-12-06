@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://pdjmmsvn8x0t"]
 
+[ext_resource type="Script" uid="uid://s2ynggs2bquu" path="res://scenes/features/gliding_scenes/flight_draft.gd" id="1_ugney"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u7cuq"]
 radius = 0.05
 height = 0.15
@@ -11,6 +13,7 @@ height = 3.6030273
 radius = 1.3632813
 
 [node name="FlightDraft" type="Node3D" unique_id=180028298]
+script = ExtResource("1_ugney")
 
 [node name="WindParticles" type="CPUParticles3D" parent="." unique_id=448692915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.155426, 0)
@@ -32,3 +35,6 @@ linear_accel_max = 9.73
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1051497576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8015137, 0)
 shape = SubResource("CylinderShape3D_1vivr")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

@@ -181,10 +181,13 @@ func _physics_process(delta: float) -> void:
 		ground_movement(delta)
 		
 	# Rotation towards direction of movement
-	if movement_direction.length() > 0.2:
-		last_move_direction = movement_direction
-	var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
-	self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
+	if !is_gliding:
+		if movement_direction.length() > 0.2:
+			last_move_direction = movement_direction
+		var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
+		self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
+	elif is_gliding:
+		self.global_rotation.y = %Camera.rotation.y + PI
 
 
 # Movement
@@ -257,9 +260,7 @@ func ground_movement(delta: float) -> void:
 func glide_movement(delta: float) -> void:
 	if is_on_floor():
 		stop_gliding()
-	
-	self.rotation.y = camera_direction.x
-	
+		
 	var face_direction_up = Vector3.UP.dot(camera_direction)
 	var face_direction_down = Vector3.DOWN.dot(camera_direction)
 	if face_direction_up > 0: #Looking above the horizon
@@ -285,20 +286,11 @@ func glide_movement(delta: float) -> void:
 	self.velocity = velocity.move_toward(camera_direction * glide_speed, acceleration * delta)
 	self.velocity.y += glide_speed_y / 5
 	self.velocity.y = clampf(self.velocity.y, -glide_gravity, self.velocity.y)
-		
-	%GlideLabel.text = "Glide Speed: " + str(round(glide_speed))
-	%HeightLabel.text = "Height: " + str(round(self.global_position.y))
 	
 	if is_equal_approx(self.velocity.y, -gravity):
 		stop_gliding()
 	move_and_slide()
 	
-	# This does a sort of jump for some reason
-	var x_pos: float = self.global_position.x - last_travelled_position.x
-	var y_pos: float = self.global_position.z - last_travelled_position.z
-	var angle_travelled_from_last_pos: float = atan(y_pos/x_pos)
-	print(angle_travelled_from_last_pos)
-	self.global_rotation.y = angle_travelled_from_last_pos
 	
 	
 func stop_gliding() -> void:
