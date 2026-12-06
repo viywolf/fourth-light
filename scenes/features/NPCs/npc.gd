@@ -44,7 +44,7 @@ func do_interaction() -> bool:
 	new_dialogue.conditions = conditions
 	new_dialogue.items_to_take = items_to_take
 	new_dialogue.item_taken.connect(on_item_taken)
-	new_dialogue.dialogue_finished.connect(_on_dialogue_finished)
+	new_dialogue.dialogue_finished.connect(_on_this_dialogue_finished)
 	current_dialogue_bubble = new_dialogue
 	self.add_child(new_dialogue)
 	new_dialogue.is_starting_dialogue = true
@@ -84,7 +84,9 @@ func _on_talk_area_body_exited(body: Node3D) -> void:
 			dialogue_cancelled.emit()
 
 
-func _on_dialogue_finished(end_index: int) -> void:
+## This is a connector function to the custom npc script,
+## and also makes the interact npc button reappear
+func _on_this_dialogue_finished(end_index: int) -> void:
 	dialogue_finished.emit(end_index)
 	if is_player_in_range:
 		PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(npc_name, str(self), "NPC")

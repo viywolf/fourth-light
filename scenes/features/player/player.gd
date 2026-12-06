@@ -47,6 +47,7 @@ var coyote_time: float = 0.15
 
 #region - Gliding Variables
 
+var is_gliding_enabled := false
 var is_gliding := false
 
 var glide_max_speed: float = 35
@@ -393,6 +394,7 @@ func save() -> Dictionary:
 		"position_x": self.global_position.x,
 		"position_y": self.global_position.y,
 		"position_z": self.global_position.z,
+		"is_gliding_enabled": self.is_gliding_enabled,
 	}
 
 
@@ -406,6 +408,8 @@ func load_data() -> void:
 				self.global_position.y = data[key]
 			"position_z":
 				self.global_position.z = data[key]
+			"is_gliding_enabled":
+				self.is_gliding_enabled = data[key]
 
 
 func change_camera(camera_pov: int) -> void:

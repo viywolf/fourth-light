@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://btgqlukoblru3"]
+
+[ext_resource type="Script" uid="uid://dxavmgt4ubdi4" path="res://scenes/features/gliding_scenes/flight_target_hoop.gd" id="1_su5c3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1vivr"]
+size = Vector2(0.2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_37jhr"]
+size = Vector2(0.2, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8vrlf"]
+height = 0.044799805
+radius = 2.005
+
+[node name="FlightTargetHoop" type="Node3D" unique_id=87891747]
+script = ExtResource("1_su5c3")
+
+[node name="Ring" type="Node3D" parent="." unique_id=810561230]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ring" unique_id=1242443069]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Ring" unique_id=673887071]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 0.7245009, 0, 1.5293422)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Ring" unique_id=536147020]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 0.7245009, 0, -1.5410552)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Ring" unique_id=1185872186]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9197011, 0, -2.1231189)
+mesh = SubResource("PlaneMesh_37jhr")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Ring" unique_id=1158218558]
+transform = Transform3D(-0.999959, 0, 0.009053194, 0, 1, 0, -0.009053194, 0, -0.999959, 3.8288803, 0, 0.02375263)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Ring" unique_id=1225833239]
+transform = Transform3D(-0.6496964, 0, -0.76019377, 0, 1, 0, 0.76019377, 0, -0.6496964, 3.1182547, 0, -1.5120859)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Ring" unique_id=416294497]
+transform = Transform3D(-0.6358262, 0, 0.7718323, 0, 1, 0, -0.7718323, 0, -0.6358262, 3.0904577, 0, 1.5581856)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Ring" unique_id=1607007510]
+transform = Transform3D(-0.00905315, 0, -0.999959, 0, 1, 0, 0.999959, 0, -0.00905315, 1.890037, 0, 2.129405)
+mesh = SubResource("PlaneMesh_37jhr")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Ring" unique_id=236185282]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Ring" unique_id=1663693252]
+transform = Transform3D(-0.64278764, 5.619428e-08, 0.76604444, -8.742278e-08, -1, 0, 0.76604444, -6.696973e-08, 0.64278764, 0.7245009, 0, 1.5293422)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Ring" unique_id=1745606249]
+transform = Transform3D(-0.64278764, 5.619428e-08, -0.76604444, -8.742278e-08, -1, 0, -0.76604444, 6.696973e-08, 0.64278764, 0.7245009, 0, -1.5410552)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Ring" unique_id=265905562]
+transform = Transform3D(4.371139e-08, -3.821371e-15, 1, -8.742278e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 1.9197011, 0, -2.1231189)
+mesh = SubResource("PlaneMesh_37jhr")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Ring" unique_id=1085998465]
+transform = Transform3D(0.99995893, -8.741919e-08, 0.009053256, -8.742277e-08, -1, 0, 0.009053256, -7.914609e-10, -0.99995893, 3.8288803, 0, 0.02375263)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Ring" unique_id=2137621342]
+transform = Transform3D(0.64969635, -5.679826e-08, -0.7601938, -8.742278e-08, -1, 0, -0.7601938, 6.6458256e-08, -0.64969635, 3.1182547, 0, -1.5120859)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Ring" unique_id=1023385597]
+transform = Transform3D(0.63582623, -5.5585694e-08, 0.7718323, -8.742278e-08, -1, 0, 0.7718323, -6.7475725e-08, -0.63582623, 3.0904577, 0, 1.5581856)
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Ring" unique_id=1637874764]
+transform = Transform3D(0.009053149, -7.914515e-10, -0.99995893, -8.742277e-08, -1, 0, -0.99995893, 8.741919e-08, -0.009053149, 1.890037, 0, 2.129405)
+mesh = SubResource("PlaneMesh_37jhr")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1811382276]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1030111558]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.8949951, -0.019490957, 0)
+shape = SubResource("CylinderShape3D_8vrlf")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
