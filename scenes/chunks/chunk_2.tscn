@@ -2,7 +2,6 @@
 
 [ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="1_guq1r"]
 [ext_resource type="ArrayMesh" uid="uid://bvdjjidiikhf" path="res://assets/blender/exports/grass_bunch.obj" id="2_58lgi"]
-[ext_resource type="PackedScene" uid="uid://pdjmmsvn8x0t" path="res://scenes/features/gliding_scenes/flight_draft.tscn" id="3_sliok"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -77,6 +76,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5530496, 0, 0)
 material_override = SubResource("ShaderMaterial_3cv3r")
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_guq1r")
-
-[node name="FlightDraft" parent="." unique_id=180028298 instance=ExtResource("3_sliok")]
-transform = Transform3D(3.7, 0, 0, 0, 3.7, 0, 0, 0, 3.7, -1.4720486, 0, 0)

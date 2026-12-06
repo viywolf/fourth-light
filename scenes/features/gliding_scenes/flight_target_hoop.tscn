@@ -10,13 +10,13 @@ size = Vector2(0.2, 1)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_8vrlf"]
 height = 0.044799805
-radius = 2.005
+radius = 2.9770508
 
 [node name="FlightTargetHoop" type="Node3D" unique_id=87891747]
 script = ExtResource("1_su5c3")
 
 [node name="Ring" type="Node3D" parent="." unique_id=810561230]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, -6.556708e-08, -1.5, 0, 1.5, -6.556708e-08, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ring" unique_id=1242443069]
 cast_shadow = 0
@@ -84,9 +84,10 @@ transform = Transform3D(0.009053149, -7.914515e-10, -0.99995893, -8.742277e-08, 
 mesh = SubResource("PlaneMesh_37jhr")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1811382276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0036955, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1030111558]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.8949951, -0.019490957, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 3.9027328, -0.019490957, 0)
 shape = SubResource("CylinderShape3D_8vrlf")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
