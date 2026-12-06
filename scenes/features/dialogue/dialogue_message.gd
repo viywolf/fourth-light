@@ -1,7 +1,7 @@
 class_name DialogueMessage
 extends Resource
 
-@export var dialogue: String
+@export_multiline() var dialogue: String
 @export_enum("normal", "slow", "fast") var dialogue_speed: String = "normal"
 @export var is_option: bool = false
 @export var options: Array[String]

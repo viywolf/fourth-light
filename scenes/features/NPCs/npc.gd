@@ -1,7 +1,9 @@
-@abstract
+@abstract class_name NPC
 extends CharacterBody3D
 
-class_name NPC
+signal dialogue_started
+signal dialogue_cancelled
+signal dialogue_finished(end_index: int)
 
 var dialogue_bubble_scene: PackedScene = preload("res://scenes/features/dialogue/dialogue_bubble.tscn")
 
@@ -25,7 +27,10 @@ var current_dialogue_bubble: Node3D
 
 
 @abstract func check_conditions() -> void
-@abstract func on_item_taken(item: MoveableInteractableObject) -> void
+
+func on_item_taken(item: MoveableInteractableObject) -> void:
+	pass
+
 
 func _ready() -> void:
 	load_data()
@@ -43,6 +48,7 @@ func do_interaction() -> bool:
 	current_dialogue_bubble = new_dialogue
 	self.add_child(new_dialogue)
 	new_dialogue.is_starting_dialogue = true
+	dialogue_started.emit()
 	return true
 
 
@@ -75,8 +81,10 @@ func _on_talk_area_body_exited(body: Node3D) -> void:
 		did_player_just_leave = true
 		if current_dialogue_bubble != null:
 			current_dialogue_bubble.cancel_dialogue()
+			dialogue_cancelled.emit()
 
 
-func _on_dialogue_finished() -> void:
+func _on_dialogue_finished(end_index: int) -> void:
+	dialogue_finished.emit(end_index)
 	if is_player_in_range:
 		PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(npc_name, str(self), "NPC")

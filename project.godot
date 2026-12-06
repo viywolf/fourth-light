@@ -48,6 +48,7 @@ player=""
 world=""
 ui=""
 saveables=""
+interactables=""
 
 [gui]
 

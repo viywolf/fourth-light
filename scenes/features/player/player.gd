@@ -191,7 +191,10 @@ func _physics_process(delta: float) -> void:
 	# Rotation towards direction of movement
 	
 	if current_camera_pov == 1:
+		#$PlayerModel.rotation = $FirstPersonPOVCamera.rotation
 		return
+	#else:
+	#	$PlayerModel.rotation = Vector3.ZERO
 	
 	if !is_gliding:
 		if movement_direction.length() > 0.2:

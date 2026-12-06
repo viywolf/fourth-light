@@ -5,7 +5,7 @@ enum{
 }
 
 enum Effect{
-	TAKE_ITEM
+	NONE, TAKE_ITEM
 }
 
 ## Node3D corresponding to the current active dialogue - only one should be active at a time

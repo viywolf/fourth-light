@@ -97,7 +97,7 @@ func start_dialogue(current_dialogue_index: int = 0) -> void:
 	await get_tree().create_timer(LAST_MESSAGE_TIMEOUT).timeout
 	
 	GameStatus.is_talking_to_npc = false
-	dialogue_finished.emit()
+	dialogue_finished.emit(i)
 	
 	self.queue_free()
 
