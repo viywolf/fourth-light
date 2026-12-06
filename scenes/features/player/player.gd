@@ -8,6 +8,8 @@ var playing_jump_anim: bool = false
 var movement_direction: Vector3
 var camera_direction: Vector3
 
+var current_camera_pov: int = 3
+
 var raw_input: Vector2
 
 var speed: float = 8
@@ -104,10 +106,14 @@ func _ready() -> void:
 var scene: Node = null
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_up"):
+		change_camera(1)
+	if Input.is_action_just_pressed("ui_down"):
+		change_camera(3)
+	if Input.is_action_just_pressed("ui_up") and false:
 		if scene == null:
 			scene = (load("res://scenes/features/player_customisation/player_customisation.tscn").instantiate())
 			add_child(scene)
-	if Input.is_action_just_pressed("ui_down"):
+	if Input.is_action_just_pressed("ui_down") and false:
 		if scene != null:
 			scene.delete_self()
 
@@ -119,14 +125,16 @@ func _physics_process(delta: float) -> void:
 	if is_movement_disabled:
 		return
 		
+	var current_camera: Camera3D = get_viewport().get_camera_3d()
+		
 	last_travelled_position = self.global_position
 		
 	# Get basic inputs
 	raw_input = Input.get_vector("left", "right", "forward", "backward")
-	var local_forward: Vector3 = %Camera.global_basis.z
-	var local_right: Vector3 = %Camera.global_basis.x
+	var local_forward: Vector3 = current_camera.global_basis.z
+	var local_right: Vector3 = current_camera.global_basis.x
 	
-	camera_direction = -%Camera.global_basis.z
+	camera_direction = -current_camera.global_basis.z
 	movement_direction = (local_forward * raw_input.y) + (local_right * raw_input.x)
 	yaw_difference = previous_yaw - self.rotation.y
 	previous_yaw = self.rotation.y
@@ -181,13 +189,17 @@ func _physics_process(delta: float) -> void:
 		ground_movement(delta)
 		
 	# Rotation towards direction of movement
+	
+	if current_camera_pov == 1:
+		return
+	
 	if !is_gliding:
 		if movement_direction.length() > 0.2:
 			last_move_direction = movement_direction
 		var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
 		self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
 	elif is_gliding:
-		self.global_rotation.y = %Camera.rotation.y + PI
+		self.global_rotation.y = current_camera.rotation.y + PI
 
 
 # Movement
@@ -366,8 +378,7 @@ func play_animation_swim_move() -> void:
 func _on_ledge_collider_is_on_ledge(is_on_ledge: bool) -> void:
 	if is_on_ledge:
 		is_hanging_on_ledge = true
-		print("ledging")
-		# Do ledge stuff
+		# TODO Do ledge stuff
 	else:
 		is_hanging_on_ledge = false
 
@@ -392,3 +403,13 @@ func load_data() -> void:
 				self.global_position.y = data[key]
 			"position_z":
 				self.global_position.z = data[key]
+
+
+func change_camera(camera_pov: int) -> void:
+	current_camera_pov = camera_pov
+	if camera_pov == 1:
+		$FirstPersonPOVCamera.is_camera_active = true
+		$PlayerModel.hide()
+	elif camera_pov == 3:
+		$FirstPersonPOVCamera.is_camera_active = false
+		$PlayerModel.show()

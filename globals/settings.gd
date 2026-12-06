@@ -10,6 +10,8 @@ var frames_per_second: int = 60
 
 var autosave_time: float = 3
 
+var mouse_sensitivity: float = 0.25
+
 func update_fps(new_fps: int) -> void:
 	frames_per_second = new_fps
 	Engine.max_fps = frames_per_second
@@ -53,7 +55,6 @@ func save() -> Dictionary:
 
 
 func load_data() -> void:
-	print(SaveFile.get_save_data("settings"))
 	var data: Dictionary = SaveFile.get_save_data("settings")[0]
 	for key in data.keys():
 		match key:

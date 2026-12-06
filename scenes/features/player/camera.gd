@@ -2,8 +2,6 @@ extends Node3D
 
 @onready var raycast: RayCast3D = $RayCast3D
 
-@export_range(0, 1) var mouse_sensitivity := 0.25
-
 var spring_arm_length: float = 5
 var min_spring_arm_length: float = 3
 var max_spring_arm_length: float = 10
@@ -18,7 +16,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if (event is InputEventMouseMotion
 		and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED):
-			camera_input_direction = event.screen_relative * mouse_sensitivity
+			camera_input_direction = event.screen_relative * Settings.mouse_sensitivity
 	if event is InputEventMouseButton:
 		if event.is_pressed() and GameStatus.is_middle_mouse_pressed == false and GameStatus.is_paused == false:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:

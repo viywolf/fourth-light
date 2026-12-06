@@ -68,7 +68,6 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 		return
 	if GameStatus.is_talking_to_npc and object_type.to_upper() == "NPC":
 		return
-	print(object_id)
 	var new_button: Control = interactable_select_button.instantiate()
 	new_button.change_text(object_type.capitalize())
 	if object_type == "dialogue":

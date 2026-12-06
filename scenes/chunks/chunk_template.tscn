@@ -1,7 +1,22 @@
 [gd_scene format=3 uid="uid://ciewthvvw8mu3"]
 
+[ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="1_54j0x"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g2iec"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o6xl0"]
+noise = SubResource("FastNoiseLite_g2iec")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hx6wk"]
+render_priority = 0
+shader = ExtResource("1_54j0x")
+shader_parameter/colour = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/colour2 = Color(0.54244477, 0.7174127, 0.39351076, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_o6xl0")
+shader_parameter/noiseScale = 20.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kxrq"]
 size = Vector3(16, 2, 16)
@@ -10,6 +25,7 @@ size = Vector3(16, 2, 16)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061174509]
 mesh = SubResource("PlaneMesh_7fgmp")
+surface_material_override/0 = SubResource("ShaderMaterial_hx6wk")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1678029811]
 
