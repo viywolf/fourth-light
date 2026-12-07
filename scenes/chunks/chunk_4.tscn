@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dvmwut0pe7lpr" path="res://scenes/features/NPCs/npc.tscn" id="4_58jwp"]
 [ext_resource type="Script" uid="uid://bxgq0fvvgkx5a" path="res://scenes/features/NPCs/flight_instructor.gd" id="5_f0mgt"]
 [ext_resource type="Script" uid="uid://33p0yramfgc7" path="res://scenes/features/dialogue/dialogue_message.gd" id="6_f0mgt"]
+[ext_resource type="Script" uid="uid://brc55apawv0qa" path="res://scenes/features/gliding_scenes/obstacle_course.gd" id="7_20r03"]
+[ext_resource type="PackedScene" uid="uid://pdjmmsvn8x0t" path="res://scenes/features/gliding_scenes/flight_draft.tscn" id="8_4cc3c"]
+[ext_resource type="PackedScene" uid="uid://btgqlukoblru3" path="res://scenes/features/gliding_scenes/flight_target_hoop.tscn" id="9_3g7oi"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -52,6 +55,7 @@ buffer = PackedFloat32Array(0.3343283, 0, 0.9435178, 1.1807983, 0, 1.001, 0, 0, 
 [sub_resource type="Resource" id="Resource_58jwp"]
 script = ExtResource("6_f0mgt")
 dialogue = "Hmm... Do you like flying?"
+dialogue_speed = "fast"
 is_option = true
 options = Array[String](["I don't have wings."])
 options_next_dialogue_index = Array[int]([1])
@@ -61,21 +65,25 @@ metadata/_custom_type_script = "uid://33p0yramfgc7"
 [sub_resource type="Resource" id="Resource_f0mgt"]
 script = ExtResource("6_f0mgt")
 dialogue = "Well, I can fix that for ya!"
+dialogue_speed = "fast"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_yi1xh"]
 script = ExtResource("6_f0mgt")
 dialogue = "Just got this nice Glider from the Skylands. It should fit ya."
+dialogue_speed = "fast"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_nr4xd"]
 script = ExtResource("6_f0mgt")
 dialogue = "Here, why don't you try it out? Press Q while in midair to deploy the Glider."
+dialogue_speed = "fast"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_v83f6"]
 script = ExtResource("6_f0mgt")
 dialogue = "Don't go running off though, ya gotta complete this obstacle course to keep them!"
+dialogue_speed = "fast"
 is_last_dialogue = true
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
@@ -173,8 +181,67 @@ player_left_message = "Well okay, bye."
 dialogue = Array[ExtResource("6_f0mgt")]([SubResource("Resource_58jwp"), SubResource("Resource_f0mgt"), SubResource("Resource_yi1xh"), SubResource("Resource_nr4xd"), SubResource("Resource_v83f6"), SubResource("Resource_sl20f"), SubResource("Resource_g2iec"), SubResource("Resource_hx6wk")])
 conditions = Dictionary[String, bool]({
 "course_completed": false,
+"course_failed": false,
 "is_first_meet": false
 })
 
+[node name="ObstacleCourse" type="Node3D" parent="." unique_id=880960365]
+process_mode = 3
+transform = Transform3D(0.95223516, 0, 0.30536574, 0, 1, 0, -0.30536574, 0, 0.95223516, 14.532839, 0, 5.8311195)
+script = ExtResource("7_20r03")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ObstacleCourse" unique_id=1364142721 groups=["ui"]]
+
+[node name="Label" type="Label" parent="ObstacleCourse/CanvasLayer" unique_id=1815312147]
+offset_left = 476.0
+offset_right = 618.0
+offset_bottom = 31.0
+text = "Timer | 0/10"
+
+[node name="FlightDraft" parent="ObstacleCourse" unique_id=180028298 instance=ExtResource("8_4cc3c")]
+transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, 1.1532888, 0, -11.932364)
+
+[node name="FlightDraft2" parent="ObstacleCourse" unique_id=968163366 instance=ExtResource("8_4cc3c")]
+transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, 24.871044, 0, -9.450966)
+
+[node name="FlightDraft3" parent="ObstacleCourse" unique_id=872811471 instance=ExtResource("8_4cc3c")]
+transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, -5.361463, 0, 38.892357)
+
+[node name="Hoops" type="Node3D" parent="ObstacleCourse" unique_id=1490643703]
+
+[node name="FlightTargetHoop" parent="ObstacleCourse/Hoops" unique_id=87891747 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.22106113, 0, 0.97525996, 0, 1, 0, -0.97525996, 0, 0.22106113, -3.2794514, 7.2065225, -9.823133)
+
+[node name="FlightTargetHoop2" parent="ObstacleCourse/Hoops" unique_id=1936137397 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 19.055082, 12.206556, -9.823133)
+
+[node name="FlightTargetHoop3" parent="ObstacleCourse/Hoops" unique_id=1458243217 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 34.434048, 9.270561, -3.0070868)
+
+[node name="FlightTargetHoop4" parent="ObstacleCourse/Hoops" unique_id=183876663 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.99646246, 0, 0.08403936, 0, 1, 0, -0.08403936, 0, 0.99646246, 43.76257, 13.686235, 10.090287)
+
+[node name="FlightTargetHoop5" parent="ObstacleCourse/Hoops" unique_id=1608770863 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.9776401, 0, -0.21028507, 0, 1, 0, 0.21028507, 0, 0.9776401, 49.720394, 13.686235, 27.068653)
+
+[node name="FlightTargetHoop6" parent="ObstacleCourse/Hoops" unique_id=1690041247 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.2296909, 0, -0.97326374, 0, 1, 0, 0.97326374, 0, 0.2296909, 33.34966, 13.686235, 34.462784)
+
+[node name="FlightTargetHoop7" parent="ObstacleCourse/Hoops" unique_id=354139658 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(0.1851769, -0.59164244, -0.7846457, 0.13589488, 0.80620044, -0.57582414, 0.97326374, 0, 0.2296909, 2.441565, 8.750079, 34.109417)
+
+[node name="FlightTargetHoop8" parent="ObstacleCourse/Hoops" unique_id=11882750 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(-0.92644835, -0.1025279, -0.36218992, -0.11807792, 0.9927821, 0.020997733, 0.35742283, 0.0622198, -0.93186784, -10.310344, 10.970694, 21.471687)
+
+[node name="FlightTargetHoop9" parent="ObstacleCourse/Hoops" unique_id=1530552064 instance=ExtResource("9_3g7oi")]
+transform = Transform3D(-0.9854549, -0.1197564, 0.12056881, -0.11807791, 0.99278206, 0.020997725, -0.122213274, 0.0064556934, -0.9924829, -13.199118, 10.970694, 0.838192)
+
+[node name="Timer" type="Timer" parent="ObstacleCourse" unique_id=1680914319]
+wait_time = 35.0
+one_shot = true
+
 [connection signal="dialogue_finished" from="FlightInstructor" to="FlightInstructor" method="_on_dialogue_finished"]
 [connection signal="dialogue_started" from="FlightInstructor" to="FlightInstructor" method="_on_dialogue_started"]
+[connection signal="course_finished" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_course_finished"]
+[connection signal="time_ran_out" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_time_ran_out"]
+[connection signal="timeout" from="ObstacleCourse/Timer" to="ObstacleCourse" method="_on_timer_timeout"]

@@ -13,9 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://h6h8ctg5gh38" path="res://scenes/chunks/chunk_4.tscn" id="10_trceg"]
 [ext_resource type="PackedScene" uid="uid://dln51m4qm872o" path="res://scenes/chunks/chunk_8.tscn" id="11_trceg"]
 [ext_resource type="Script" uid="uid://mkcae3g6wghq" path="res://scenes/features/interactions/interactable_objects/object_spawner.gd" id="12_trceg"]
-[ext_resource type="Script" uid="uid://brc55apawv0qa" path="res://scenes/features/gliding_scenes/obstacle_course.gd" id="14_jbj1t"]
-[ext_resource type="PackedScene" uid="uid://pdjmmsvn8x0t" path="res://scenes/features/gliding_scenes/flight_draft.tscn" id="14_jkv2x"]
-[ext_resource type="PackedScene" uid="uid://btgqlukoblru3" path="res://scenes/features/gliding_scenes/flight_target_hoop.tscn" id="15_jbj1t"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -118,42 +115,3 @@ script = ExtResource("12_trceg")
 script = ExtResource("7_85g3d")
 node_to_change = NodePath("../World/ChunksPlaceholder/Chunk12")
 chunk_number = 12
-
-[node name="ObstacleCourse" type="Node3D" parent="." unique_id=167393584]
-script = ExtResource("14_jbj1t")
-
-[node name="FlightDraft" parent="ObstacleCourse" unique_id=180028298 instance=ExtResource("14_jkv2x")]
-transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, 1.1532888, 0, -11.932364)
-
-[node name="FlightDraft2" parent="ObstacleCourse" unique_id=1641412215 instance=ExtResource("14_jkv2x")]
-transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, 24.871044, 0, -9.450966)
-
-[node name="FlightDraft3" parent="ObstacleCourse" unique_id=223677437 instance=ExtResource("14_jkv2x")]
-transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, -5.361463, 0, 38.892357)
-
-[node name="FlightTargetHoop" parent="ObstacleCourse" unique_id=87891747 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.22106113, 0, 0.97525996, 0, 1, 0, -0.97525996, 0, 0.22106113, -3.2794514, 7.2065225, -9.823133)
-
-[node name="FlightTargetHoop2" parent="ObstacleCourse" unique_id=1661309624 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 19.055082, 12.206556, -9.823133)
-
-[node name="FlightTargetHoop3" parent="ObstacleCourse" unique_id=126581014 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 34.434048, 9.270561, -3.0070868)
-
-[node name="FlightTargetHoop4" parent="ObstacleCourse" unique_id=372620011 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.99646246, 0, 0.08403936, 0, 1, 0, -0.08403936, 0, 0.99646246, 43.76257, 13.686235, 10.090287)
-
-[node name="FlightTargetHoop5" parent="ObstacleCourse" unique_id=29881979 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.9776401, 0, -0.21028507, 0, 1, 0, 0.21028507, 0, 0.9776401, 49.720394, 13.686235, 27.068653)
-
-[node name="FlightTargetHoop6" parent="ObstacleCourse" unique_id=1317523910 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.2296909, 0, -0.97326374, 0, 1, 0, 0.97326374, 0, 0.2296909, 33.34966, 13.686235, 34.462784)
-
-[node name="FlightTargetHoop7" parent="ObstacleCourse" unique_id=1194330517 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(0.1851769, -0.59164244, -0.7846457, 0.13589488, 0.80620044, -0.57582414, 0.97326374, 0, 0.2296909, 2.441565, 8.750079, 34.109417)
-
-[node name="FlightTargetHoop8" parent="ObstacleCourse" unique_id=621562719 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(-0.92644835, -0.1025279, -0.36218992, -0.11807792, 0.9927821, 0.020997733, 0.35742283, 0.0622198, -0.93186784, -10.310344, 10.970694, 21.471687)
-
-[node name="FlightTargetHoop9" parent="ObstacleCourse" unique_id=1202119992 instance=ExtResource("15_jbj1t")]
-transform = Transform3D(-0.9854549, -0.1197564, 0.12056881, -0.11807791, 0.99278206, 0.020997725, -0.122213274, 0.0064556934, -0.9924829, -13.199118, 10.970694, 0.838192)
