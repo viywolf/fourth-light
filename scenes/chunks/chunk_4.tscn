@@ -66,18 +66,21 @@ metadata/_custom_type_script = "uid://33p0yramfgc7"
 script = ExtResource("6_f0mgt")
 dialogue = "Well, I can fix that for ya!"
 dialogue_speed = "fast"
+condition = "is_first_meet"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_yi1xh"]
 script = ExtResource("6_f0mgt")
 dialogue = "Just got this nice Glider from the Skylands. It should fit ya."
 dialogue_speed = "fast"
+condition = "is_first_meet"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_nr4xd"]
 script = ExtResource("6_f0mgt")
 dialogue = "Here, why don't you try it out? Press Q while in midair to deploy the Glider."
 dialogue_speed = "fast"
+condition = "is_first_meet"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_v83f6"]
@@ -85,6 +88,7 @@ script = ExtResource("6_f0mgt")
 dialogue = "Don't go running off though, ya gotta complete this obstacle course to keep them!"
 dialogue_speed = "fast"
 is_last_dialogue = true
+condition = "is_first_meet"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_sl20f"]
@@ -97,6 +101,7 @@ metadata/_custom_type_script = "uid://33p0yramfgc7"
 script = ExtResource("6_f0mgt")
 dialogue = "I'm happy to give this Glider to ya for free. Have fun."
 is_last_dialogue = true
+condition = "course_complete"
 metadata/_custom_type_script = "uid://33p0yramfgc7"
 
 [sub_resource type="Resource" id="Resource_hx6wk"]
@@ -182,7 +187,7 @@ dialogue = Array[ExtResource("6_f0mgt")]([SubResource("Resource_58jwp"), SubReso
 conditions = Dictionary[String, bool]({
 "course_completed": false,
 "course_failed": false,
-"is_first_meet": false
+"is_first_meet": true
 })
 
 [node name="ObstacleCourse" type="Node3D" parent="." unique_id=880960365]
@@ -196,7 +201,18 @@ script = ExtResource("7_20r03")
 offset_left = 476.0
 offset_right = 618.0
 offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 text = "Timer | 0/10"
+horizontal_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="ObstacleCourse/CanvasLayer" unique_id=84725884]
+offset_left = 476.0
+offset_top = 40.0
+offset_right = 618.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+text = "Start!"
+horizontal_alignment = 1
 
 [node name="FlightDraft" parent="ObstacleCourse" unique_id=180028298 instance=ExtResource("8_4cc3c")]
 transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, 1.1532888, 0, -11.932364)
@@ -216,10 +232,10 @@ transform = Transform3D(0.22106113, 0, 0.97525996, 0, 1, 0, -0.97525996, 0, 0.22
 transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 19.055082, 12.206556, -9.823133)
 
 [node name="FlightTargetHoop3" parent="ObstacleCourse/Hoops" unique_id=1458243217 instance=ExtResource("9_3g7oi")]
-transform = Transform3D(0.6027065, 0, 0.79796296, 0, 1, 0, -0.79796296, 0, 0.6027065, 34.434048, 9.270561, -3.0070868)
+transform = Transform3D(0.60270655, 0, 0.797963, 0, 1, 0, -0.797963, 0, 0.60270655, 34.43405, 11.649895, -3.0070872)
 
 [node name="FlightTargetHoop4" parent="ObstacleCourse/Hoops" unique_id=183876663 instance=ExtResource("9_3g7oi")]
-transform = Transform3D(0.99646246, 0, 0.08403936, 0, 1, 0, -0.08403936, 0, 0.99646246, 43.76257, 13.686235, 10.090287)
+transform = Transform3D(0.9964625, 0, 0.08403936, 0, 1, 0, -0.08403936, 0, 0.9964625, 43.76257, 12.663803, 10.090287)
 
 [node name="FlightTargetHoop5" parent="ObstacleCourse/Hoops" unique_id=1608770863 instance=ExtResource("9_3g7oi")]
 transform = Transform3D(0.9776401, 0, -0.21028507, 0, 1, 0, 0.21028507, 0, 0.9776401, 49.720394, 13.686235, 27.068653)

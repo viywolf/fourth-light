@@ -47,6 +47,7 @@ var coyote_time: float = 0.15
 
 #region - Gliding Variables
 
+var is_gliding_temp_enabled := false
 var is_gliding_enabled := false
 var is_gliding := false
 
@@ -146,7 +147,8 @@ func _physics_process(delta: float) -> void:
 	# Gliding
 	
 	if Input.is_action_just_pressed("movement_ability"):
-		is_gliding = !is_gliding
+		if is_gliding_enabled or is_gliding_temp_enabled:
+			is_gliding = !is_gliding
 		if is_gliding == true:
 			$GliderModel.show()
 		else:

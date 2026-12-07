@@ -5,7 +5,7 @@ signal player_passed_hoop
 var is_hoop_active := false
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_hoop_active:
 		self.show()
 	else:
