@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://ddtc6gce0ajql" path="res://assets/blender/exports/glider.glb" id="3_vsx6h"]
 [ext_resource type="Script" uid="uid://dt52dmhtb4ooi" path="res://scenes/features/player/held_objects.gd" id="4_hccld"]
 [ext_resource type="Script" uid="uid://dtiyp1n45fygy" path="res://scenes/features/player/ledge_collider.gd" id="6_1xvir"]
-[ext_resource type="PackedScene" uid="uid://browmueo2tpdy" path="res://assets/blender/exports/player_v2.glb" id="7_dbc3n"]
 [ext_resource type="Script" uid="uid://bb0h4itd43e2d" path="res://scenes/features/player/worn_items.gd" id="7_lbei1"]
 [ext_resource type="Script" uid="uid://c73f3154e4hwm" path="res://scenes/features/player/first_person_pov_camera.gd" id="8_lbei1"]
+[ext_resource type="PackedScene" uid="uid://38h46wgc8w4v" path="res://assets/blender/exports/player.glb" id="9_vsx6h"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
 radius = 0.20751953
@@ -37,8 +37,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05570984, 0)
 visible = false
 shape = SubResource("CapsuleShape3D_1vivr")
 
-[node name="PlayerModel" parent="." unique_id=194964650 instance=ExtResource("7_dbc3n")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77477574, 0)
+[node name="PlayerModel" parent="." unique_id=1166458159 instance=ExtResource("9_vsx6h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77573854, 0)
 
 [node name="HeadPosition" type="Area3D" parent="." unique_id=2050383787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4895985, 0)

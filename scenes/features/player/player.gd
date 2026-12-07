@@ -233,10 +233,16 @@ func ground_movement(delta: float) -> void:
 	if is_on_floor() and not self.velocity.is_equal_approx(Vector3.ZERO):
 		if $AudioStreamPlayer3D.playing == false:
 			$AudioStreamPlayer3D.play()
-		play_animation_run()
+		if ItemInteractions.is_holding_item:
+			play_animation_run_hold()
+		else:
+			play_animation_run()
 	else:
 		$AudioStreamPlayer3D.stop()
-		play_animation_idle()
+		if ItemInteractions.is_holding_item:
+			play_animation_idle_hold()
+		else:
+			play_animation_idle()
 		
 	var is_starting_jump: bool = (
 		Input.is_action_pressed("jump") 
@@ -279,6 +285,8 @@ func glide_movement(delta: float) -> void:
 	if is_on_floor():
 		stop_gliding()
 		
+	play_animation_glide()
+		
 	var face_direction_up = Vector3.UP.dot(camera_direction)
 	var face_direction_down = Vector3.DOWN.dot(camera_direction)
 	if face_direction_up > 0: #Looking above the horizon
@@ -308,7 +316,6 @@ func glide_movement(delta: float) -> void:
 	if is_equal_approx(self.velocity.y, -gravity):
 		stop_gliding()
 	move_and_slide()
-	
 	
 	
 func stop_gliding() -> void:
@@ -358,9 +365,17 @@ func play_animation_idle() -> void:
 	if playing_jump_anim: return
 	player_model_animation_player.play("idle")
 
+func play_animation_idle_hold() -> void:
+	if playing_jump_anim: return
+	player_model_animation_player.play("idle_hold")
+
 func play_animation_run() -> void:
 	if playing_jump_anim: return
 	player_model_animation_player.play("run")
+
+func play_animation_run_hold() -> void:
+	if playing_jump_anim: return
+	player_model_animation_player.play("run_hold")
 
 func play_animation_jump_start() -> void:
 	player_model_animation_player.play("jump_start")
@@ -378,7 +393,8 @@ func play_animation_swim_idle() -> void:
 func play_animation_swim_move() -> void:
 	player_model_animation_player.play("swim_move")
 	
-	
+func play_animation_glide() -> void:
+	player_model_animation_player.play("glide")
 
 
 func _on_ledge_collider_is_on_ledge(is_on_ledge: bool) -> void:
