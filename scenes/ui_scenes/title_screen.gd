@@ -6,6 +6,7 @@ var settings_menu_scene: PackedScene = load("res://scenes/ui_scenes/settings_men
 func _ready() -> void:
 	$MainTitleScreen.size = get_viewport_rect().size
 	$MainTitleScreen/ButtonsContainer.custom_minimum_size.y = get_viewport_rect().size.y / 2
+	GameStatus.is_important_ui_active = false
 
 
 func play_click() -> void:

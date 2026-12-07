@@ -45,10 +45,14 @@ func save_game() -> void:
 		else:
 			printerr("Node " + str(node) + " in saveables group does not have save() method")
 			
-	# Add settings data separately
+	# Add global data separately
 	var settings_data = Settings.save()
 	var settings_json_string = JSON.stringify(settings_data)
 	save_file.store_line(settings_json_string)
+	
+	var player_info_data = PlayerInformation.save()
+	var player_info_json_string = JSON.stringify(player_info_data)
+	save_file.store_line(player_info_json_string)
 
 func load_game() -> void:
 	Settings.load_data()

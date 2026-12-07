@@ -18,8 +18,14 @@ func wear_item(item_position: String, item_file: String) -> void:
 	if item_file == "":
 		return
 	
+	# TODO temp here
+	if item_position != "head":
+		return
+	
 	if PlayerInformation.currently_worn_items[item_position] != "":
 		clear_items(item_position)
+		
+	print(item_position)
 	
 	var item_res: PackedScene = load(item_file)
 	if item_res.can_instantiate() == false:

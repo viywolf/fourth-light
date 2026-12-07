@@ -24,7 +24,6 @@ var currently_worn_items: Dictionary[String, String] = {
 
 
 func save() -> Dictionary:
-	print( currently_worn_items["head"])
 	return {
 		"filename": self.scene_file_path,
 		"currently_worn_item_head": currently_worn_items["head"],
@@ -33,6 +32,7 @@ func save() -> Dictionary:
 
 func load_data() -> void:
 	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
+	print(data)
 	for key in data.keys():
 		match key:
 			"currently_worn_item_head":
