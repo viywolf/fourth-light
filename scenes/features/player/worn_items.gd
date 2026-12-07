@@ -8,6 +8,7 @@ extends Node3D
 ## Wears all items in PlayerInformation.currently_worn_items,
 ## used when loading the game
 func rewear_items() -> void:
+	print(PlayerInformation.currently_worn_items.keys())
 	for item_position in PlayerInformation.currently_worn_items.keys():
 		wear_item(item_position, PlayerInformation.currently_worn_items[item_position])
 
@@ -20,12 +21,12 @@ func wear_item(item_position: String, item_file: String) -> void:
 	
 	# TODO temp here
 	if item_position != "head":
+		print("Item position: " + str(item_position))
 		return
 	
 	if PlayerInformation.currently_worn_items[item_position] != "":
 		clear_items(item_position)
 		
-	print(item_position)
 	
 	var item_res: PackedScene = load(item_file)
 	if item_res.can_instantiate() == false:
@@ -36,7 +37,7 @@ func wear_item(item_position: String, item_file: String) -> void:
 	item.position = worn_items_positions[item_position].position
 	
 	self.add_child(item)
-	PlayerInformation.currently_worn_items["item_position"] = item_file
+	PlayerInformation.currently_worn_items[item_position] = item_file
 	PlayerInformation.save()
 	
 	
@@ -45,5 +46,5 @@ func clear_items(item_position: String) -> void:
 	if target_node == null:
 		printerr("Invalid parameter to remove item")
 		return
-	for child: Node in target_node:
+	for child: Node in target_node.get_children():
 		child.queue_free()
