@@ -34,17 +34,20 @@ func wear_item(item_position: String, item_file: String) -> void:
 		return
 	var item: Node3D = item_res.instantiate()
 	item.process_mode = Node.PROCESS_MODE_DISABLED
-	item.position = worn_items_positions[item_position].position
+	item.position = Vector3.ZERO
 	
-	self.add_child(item)
+	worn_items_positions.get(item_position).add_child(item)
 	PlayerInformation.currently_worn_items[item_position] = item_file
 	PlayerInformation.save()
 	
 	
 func clear_items(item_position: String) -> void:
-	var target_node = worn_items_positions.get(item_position)
+	var target_node: Node3D = worn_items_positions.get(item_position)
 	if target_node == null:
 		printerr("Invalid parameter to remove item")
 		return
 	for child: Node in target_node.get_children():
 		child.queue_free()
+		
+	PlayerInformation.currently_worn_items[item_position] = ""
+	PlayerInformation.save()

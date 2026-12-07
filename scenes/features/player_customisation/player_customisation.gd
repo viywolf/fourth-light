@@ -61,9 +61,24 @@ func get_camera_position() -> Vector3:
 	
 
 func fill_wearable_items_slots() -> void:
+	# Add remove button
+	
+	var new_button := Button.new()
+	new_button.text = "Clear Items"
+	
+	new_button.size_flags_horizontal = Control.SIZE_FILL
+	new_button.size_flags_vertical = Control.SIZE_FILL
+	
+	new_button.custom_minimum_size = Vector2(140, 140)
+	
+	new_button.pressed.connect(clear_items.bind("head"))
+	
+	grid_container.add_child(new_button)
+	
+	# Add other unlocked wearables
 	for i in range(PlayerInformation.unlocked_wearable_items.size()):
 		var cur_item: Array = PlayerInformation.unlocked_wearable_items[i]
-		var new_button := Button.new()
+		new_button = Button.new()
 		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
 		
 		new_button.size_flags_horizontal = Control.SIZE_FILL
@@ -88,6 +103,10 @@ func show_item_information(item_array: Array) -> void:
 ## Calls the wear_item function on player's WornItems node
 func wear_item(item_position: String, item_file: String) -> void:
 	PlayerInformation.player.get_node("WornItems").wear_item(item_position, item_file)
+
+
+func clear_items(item_position: String) -> void:
+	PlayerInformation.player.get_node("WornItems").clear_items(item_position)
 
 
 func _on_back_button_pressed() -> void:
