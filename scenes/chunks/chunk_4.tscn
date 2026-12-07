@@ -159,10 +159,6 @@ shape = SubResource("BoxShape3D_qqgrr")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3/CollisionShape3D5" unique_id=1220324377]
 mesh = SubResource("BoxMesh_85phi")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1568221395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1923347, 6.138634, -3.831676)
-text = "Jump and press Q to glide!"
-
 [node name="cliff1" parent="." unique_id=1477157831 instance=ExtResource("1_85phi")]
 transform = Transform3D(1.115, 0, 0, 0, 1.655, 0, 0, 0, 1.095, -1.2465782, 0, -3.330041)
 
