@@ -88,4 +88,16 @@ theme_override_fonts/font = ExtResource("2_abavv")
 theme_override_font_sizes/font_size = 24
 text = "Wear"
 
+[node name="BackButton" type="Button" parent="Control" unique_id=432434992]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 82.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("2_abavv")
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
 [node name="CustomiseCamera" type="Camera3D" parent="." unique_id=1316954229]
+
+[connection signal="pressed" from="Control/BackButton" to="." method="_on_back_button_pressed"]

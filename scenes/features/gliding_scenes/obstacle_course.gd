@@ -18,6 +18,7 @@ func _process(_delta: float) -> void:
 		
 		
 func start_obstacle_course() -> void:
+	is_course_running = true
 	self.show()
 	$CanvasLayer.show()
 	$CanvasLayer/Label.hide()
@@ -36,8 +37,6 @@ func start_obstacle_course() -> void:
 		$Hoops.get_child(i).is_hoop_active = false
 		
 	$Hoops.get_child(0).is_hoop_active = true
-		
-	is_course_running = true
 		
 	await get_tree().create_timer(1).timeout
 	$CanvasLayer/ResultLabel.hide()
@@ -69,7 +68,8 @@ func _on_timer_timeout() -> void:
 
 func update_label() -> void:
 	if is_course_running == false:
-		$CanvasLayer/ResultLabel.hide()
+		$CanvasLayer.hide()
+		
 	$CanvasLayer/Label.text = str(int($Timer.time_left)) + " | " + str(current_hoop_no) + "/" + str($Hoops.get_child_count())
 
 

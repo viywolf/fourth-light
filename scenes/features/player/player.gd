@@ -104,21 +104,24 @@ func _ready() -> void:
 	player_model_animation_player = $PlayerModel.get_node("AnimationPlayer")
 	
 	load_data()
+	$WornItems.rewear_items()
 
 
 var player_customisation_scene_res: PackedScene = load("res://scenes/features/player_customisation/player_customisation.tscn")
 var player_customisation_scene: Node = null
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("1"):
+	if Input.is_action_just_pressed("1") and GameStatus.is_important_ui_active == false:
 		change_camera(1)
-	if Input.is_action_just_pressed("3"):
+	if Input.is_action_just_pressed("3") and GameStatus.is_important_ui_active == false:
 		change_camera(3)
-	if Input.is_action_just_pressed("2") and false:
-		if player_customisation_scene == null:
+	if Input.is_action_just_pressed("2"):
+		if player_customisation_scene == null and GameStatus.is_important_ui_active == false:
+			change_camera(3)
 			player_customisation_scene = (player_customisation_scene_res.instantiate())
 			add_child(player_customisation_scene)
 		else:
-			player_customisation_scene.delete_self()
+			if player_customisation_scene != null:
+				player_customisation_scene.delete_self()
 
 
 func _physics_process(delta: float) -> void:

@@ -6,6 +6,8 @@ var is_middle_mouse_pressed: bool = false
 
 var is_talking_to_npc: bool = false
 
+var is_important_ui_active: bool = false
+
 ## The player node, which should be automatically set 
 ## in the player controller _ready()
 var player: CharacterBody3D

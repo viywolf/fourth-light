@@ -52,6 +52,7 @@ func save_game() -> void:
 
 func load_game() -> void:
 	Settings.load_data()
+	PlayerInformation.load_data()
 	
 	
 func get_save_data(scene_path: String = "") -> Array[Dictionary]:
@@ -85,4 +86,3 @@ func get_save_data(scene_path: String = "") -> Array[Dictionary]:
 
 func reset_save_data() -> void:
 	DirAccess.remove_absolute(SAVE_FILE_PATH)
-	print(FileAccess.file_exists(SAVE_FILE_PATH))

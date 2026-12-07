@@ -214,7 +214,7 @@ horizontal_alignment = 1
 transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, 1.1532888, 0, -11.932364)
 
 [node name="FlightDraft2" parent="ObstacleCourse" unique_id=968163366 instance=ExtResource("8_4cc3c")]
-transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, 24.871044, 0, -9.450966)
+transform = Transform3D(4.980001, 0, 0, 0, 4.98, 0, 0, 0, 4.980001, 17.912931, 0, -11.682316)
 
 [node name="FlightDraft3" parent="ObstacleCourse" unique_id=872811471 instance=ExtResource("8_4cc3c")]
 transform = Transform3D(4.98, 0, 0, 0, 4.98, 0, 0, 0, 4.98, -5.361463, 0, 38.892357)
@@ -252,6 +252,7 @@ transform = Transform3D(-0.9854549, -0.1197564, 0.12056881, -0.11807791, 0.99278
 wait_time = 35.0
 one_shot = true
 
+[connection signal="dialogue_finished" from="FlightInstructor" to="FlightInstructor" method="_on_dialogue_finished"]
 [connection signal="course_finished" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_course_finished"]
 [connection signal="time_ran_out" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_time_ran_out"]
 [connection signal="timeout" from="ObstacleCourse/Timer" to="ObstacleCourse" method="_on_timer_timeout"]

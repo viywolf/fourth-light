@@ -4,10 +4,21 @@ extends Node3D
 	"head": $WornItemsPositions/Head
 }
 
+
+## Wears all items in PlayerInformation.currently_worn_items,
+## used when loading the game
+func rewear_items() -> void:
+	for item_position in PlayerInformation.currently_worn_items.keys():
+		wear_item(item_position, PlayerInformation.currently_worn_items[item_position])
+
+
 ## Replaces the node at the position with the new node,
 ## removing any previous worn item
 func wear_item(item_position: String, item_file: String) -> void:
-	if PlayerInformation.currently_worn_items[item_position] != null:
+	if item_file == "":
+		return
+	
+	if PlayerInformation.currently_worn_items[item_position] != "":
 		clear_items(item_position)
 	
 	var item_res: PackedScene = load(item_file)
@@ -19,6 +30,8 @@ func wear_item(item_position: String, item_file: String) -> void:
 	item.position = worn_items_positions[item_position].position
 	
 	self.add_child(item)
+	PlayerInformation.currently_worn_items["item_position"] = item_file
+	PlayerInformation.save()
 	
 	
 func clear_items(item_position: String) -> void:

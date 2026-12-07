@@ -20,7 +20,7 @@ Chunk order
 
 
 const CHUNKS_FILE_PATH := "res://scenes/chunks/"
-const NO_OF_READY_CHUNKS: int = 10
+const NO_OF_READY_CHUNKS: int = 50
 
 var all_chunks: Array[String]
 

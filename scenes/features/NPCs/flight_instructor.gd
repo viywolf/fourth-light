@@ -3,14 +3,9 @@ extends NPC
 func check_conditions() -> void:
 	pass
 	
-	
-func _on_dialogue_started() -> void:
-	conditions["is_first_meet"] = false
-
 
 func _on_dialogue_finished(end_index: int) -> void:
-	
-	print(end_index)
+	conditions["is_first_meet"] = false
 	if end_index == 4 or end_index == 7:
 		$"../ObstacleCourse".start_obstacle_course()
 		PlayerInformation.player.is_gliding_temp_enabled = true

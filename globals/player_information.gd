@@ -8,12 +8,32 @@ enum WearableItems{
 }
 
 
-var wearable_items: Array[Array] = [
+const WEARABLE_ITEMS: Array[Array] = [
 	["Apple", "It's an apple you found on the ground!", "head", "res://assets/blender/exports/apple.glb"],
 	["Name","Description here", "head", "res://assets/blender/exports/apple.glb"],
 ]
 
+var unlocked_wearable_items: Array[Array] = [
+	["Apple", "It's an apple you found on the ground!", "head", "res://assets/blender/exports/apple.glb"],
+]
 
-var currently_worn_items: Dictionary[String, Node3D] = {
-	"head": null,
+
+var currently_worn_items: Dictionary[String, String] = {
+	"head": "",
 }
+
+
+func save() -> Dictionary:
+	print( currently_worn_items["head"])
+	return {
+		"filename": self.scene_file_path,
+		"currently_worn_item_head": currently_worn_items["head"],
+	}
+
+
+func load_data() -> void:
+	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
+	for key in data.keys():
+		match key:
+			"currently_worn_item_head":
+				self.currently_worn_items["head"] = data[key]

@@ -16,6 +16,7 @@ var player: CharacterBody3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GameStatus.is_important_ui_active = true
 	player = PlayerInformation.player
 	player.is_movement_disabled = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -23,9 +24,11 @@ func _ready() -> void:
 	do_starting_camera_animation()
 	
 
+## Captures the mouse, enables player movement, and queue itself to be freed
 func delete_self() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	player.is_movement_disabled = false
+	GameStatus.is_important_ui_active = false
 	queue_free()
 
 
@@ -58,8 +61,8 @@ func get_camera_position() -> Vector3:
 	
 
 func fill_wearable_items_slots() -> void:
-	for i in range(PlayerInformation.wearable_items.size()):
-		var cur_item: Array = PlayerInformation.wearable_items[i]
+	for i in range(PlayerInformation.unlocked_wearable_items.size()):
+		var cur_item: Array = PlayerInformation.unlocked_wearable_items[i]
 		var new_button := Button.new()
 		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
 		
@@ -84,5 +87,8 @@ func show_item_information(item_array: Array) -> void:
 
 ## Calls the wear_item function on player's WornItems node
 func wear_item(item_position: String, item_file: String) -> void:
-	print("Let's wear " + item_file + " at position " + item_position)
 	PlayerInformation.player.get_node("WornItems").wear_item(item_position, item_file)
+
+
+func _on_back_button_pressed() -> void:
+	delete_self()

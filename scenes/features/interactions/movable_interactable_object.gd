@@ -45,7 +45,7 @@ func _physics_process(_delta: float) -> void:
 		set_rigid_body_velocity(true)
 		
 	if self.global_position.y < -100:
-		print("Dieiieeeee")
+		print("Object fell out of map")
 		queue_free()
 
 ## Saves and clears angular/linear velocity or sets it
@@ -57,8 +57,6 @@ func set_rigid_body_velocity(on: bool) -> void:
 		self.angular_velocity = saved_angular_velocity
 		self.linear_velocity = saved_linear_velocity
 	else:
-		
-		print("out of process zone")
 		saved_angular_velocity = self.angular_velocity
 		self.angular_velocity = Vector3.ZERO
 		saved_linear_velocity = self.linear_velocity

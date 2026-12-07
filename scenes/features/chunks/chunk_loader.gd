@@ -55,9 +55,6 @@ func add_chunk(chunk_id: Vector2i) -> void:
 		and ResourceLoader.exists(ChunkInformation.all_chunks[ChunkInformation.get_cantor_int_from_pair(chunk_id)]):
 			new_chunk = load(ChunkInformation.all_chunks[ChunkInformation.get_cantor_int_from_pair(chunk_id)]).instantiate()
 	else:
-		# TODO: Why doesn't this work
-		if ChunkInformation.get_cantor_int_from_pair(chunk_id) == 12:
-			print(ChunkInformation.get_cantor_int_from_pair(chunk_id))
 		new_chunk = chunk.duplicate()
 		new_chunk.get_child(0).text = str(chunk_id) + "\n" + str(ChunkInformation.get_cantor_int_from_pair(chunk_id))
 		
