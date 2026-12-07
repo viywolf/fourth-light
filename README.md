@@ -4,7 +4,7 @@ A 3D exploration game made in Godot. Check it out at [itch.io](https://viywolf.i
 Godot 4.7 and Blender 4.3 was used to make this project.
 
 ## How To Play
-Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the executable that you want to play. There are multiple versions of it based on my progress on it (Week 2 is currently the latest one). A web version of the Week 1 version is also available though it is extremely slow at loading stages and does not play well on certain browsers (Firefox was a bit janky, Chrome seemed fine though). 
+Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the executable that you want to play. Alternatively, play the web version though this is much slower to load.
 
 ## Features
 
@@ -39,3 +39,9 @@ Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the 
 ### Week 6
 - Save system
 - Interactable object spawner (apple tree)
+
+### Week 7
+![](https://github.com/viywolf/fourth-light/blob/main/assets/promo_images/InGameScreenshotW7.png)
+- Character customisation system (press 2 to enable)
+- 1st/3rd person camera toggle (press 1/3 respectively)
+- Flight obstacle course and glider improvement
