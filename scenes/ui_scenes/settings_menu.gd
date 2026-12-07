@@ -90,6 +90,7 @@ var reset_button_press_number: int = 0
 func _on_reset_save_button_pressed() -> void:
 	if reset_button_press_number == 1:
 		SaveFile.reset_save_data()
+		get_tree().change_scene_to_file("res://scenes/ui_scenes/title_screen.tscn")
 		$Panel/VBoxContainer/ScrollContainer/VBoxContainer/ResetSaveButton.text = "Reset Save Data"
 	else:
 		$Panel/VBoxContainer/ScrollContainer/VBoxContainer/ResetSaveButton.text = "Press Again To Delete Save"

@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@onready var glider_model: Node3D = $PlayerModel/GliderModel
+
 var is_movement_disabled: bool = false
 
 var player_model_animation_player: AnimationPlayer
@@ -104,20 +106,19 @@ func _ready() -> void:
 	load_data()
 
 
-# TODO Temp for testing scene, delete later
-var scene: Node = null
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_up"):
+var player_customisation_scene_res: PackedScene = load("res://scenes/features/player_customisation/player_customisation.tscn")
+var player_customisation_scene: Node = null
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("1"):
 		change_camera(1)
-	if Input.is_action_just_pressed("ui_down"):
+	if Input.is_action_just_pressed("3"):
 		change_camera(3)
-	if Input.is_action_just_pressed("ui_up") and false:
-		if scene == null:
-			scene = (load("res://scenes/features/player_customisation/player_customisation.tscn").instantiate())
-			add_child(scene)
-	if Input.is_action_just_pressed("ui_down") and false:
-		if scene != null:
-			scene.delete_self()
+	if Input.is_action_just_pressed("2") and false:
+		if player_customisation_scene == null:
+			player_customisation_scene = (player_customisation_scene_res.instantiate())
+			add_child(player_customisation_scene)
+		else:
+			player_customisation_scene.delete_self()
 
 
 func _physics_process(delta: float) -> void:
@@ -150,7 +151,7 @@ func _physics_process(delta: float) -> void:
 		if is_gliding_enabled or is_gliding_temp_enabled:
 			is_gliding = !is_gliding
 		if is_gliding == true:
-			$GliderModel.show()
+			glider_model.show()
 		else:
 			stop_gliding()
 		glide_speed = glide_starting_speed
@@ -194,10 +195,7 @@ func _physics_process(delta: float) -> void:
 	# Rotation towards direction of movement
 	
 	if current_camera_pov == 1:
-		#$PlayerModel.rotation = $FirstPersonPOVCamera.rotation
 		return
-	#else:
-	#	$PlayerModel.rotation = Vector3.ZERO
 	
 	if !is_gliding:
 		if movement_direction.length() > 0.2:
@@ -205,7 +203,7 @@ func _physics_process(delta: float) -> void:
 		var target_angle: float = Vector3.BACK.signed_angle_to(last_move_direction, Vector3.UP)
 		self.global_rotation.y = lerp_angle(self.global_rotation.y, target_angle, rotation_speed * delta)
 	elif is_gliding:
-		self.global_rotation.y = current_camera.rotation.y + PI
+		self.global_rotation.y = current_camera.global_rotation.y + PI
 
 
 # Movement
@@ -320,7 +318,7 @@ func glide_movement(delta: float) -> void:
 	
 func stop_gliding() -> void:
 	is_gliding = false
-	$GliderModel.hide()
+	glider_model.hide()
 
 
 func stay_above_water(delta: float) -> void:

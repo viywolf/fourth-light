@@ -5,20 +5,12 @@ signal closed
 var settings_menu_scene: PackedScene = load("res://scenes/ui_scenes/settings_menu.tscn")
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	GameStatus.is_paused = true
-	PhysicsServer3D.set_active(false)
-	for node in get_tree().get_nodes_in_group("ui"):
-		node.hide()
+	GameStatus.pause_game()
 
 
 func _on_continue_button_pressed() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	GameStatus.is_paused = false
-	PhysicsServer3D.set_active(true)
+	GameStatus.resume_game()
 	closed.emit()
-	for node in get_tree().get_nodes_in_group("ui"):
-		node.show()
 	self.queue_free()
 
 

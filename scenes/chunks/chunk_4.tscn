@@ -248,12 +248,10 @@ transform = Transform3D(-0.92644835, -0.1025279, -0.36218992, -0.11807792, 0.992
 [node name="FlightTargetHoop9" parent="ObstacleCourse/Hoops" unique_id=1530552064 instance=ExtResource("9_3g7oi")]
 transform = Transform3D(-0.9854549, -0.1197564, 0.12056881, -0.11807791, 0.99278206, 0.020997725, -0.122213274, 0.0064556934, -0.9924829, -13.199118, 10.970694, 0.838192)
 
-[node name="Timer" type="Timer" parent="ObstacleCourse" unique_id=1680914319]
+[node name="Timer" type="Timer" parent="ObstacleCourse" unique_id=1680914319 groups=["timer"]]
 wait_time = 35.0
 one_shot = true
 
-[connection signal="dialogue_finished" from="FlightInstructor" to="FlightInstructor" method="_on_dialogue_finished"]
-[connection signal="dialogue_started" from="FlightInstructor" to="FlightInstructor" method="_on_dialogue_started"]
 [connection signal="course_finished" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_course_finished"]
 [connection signal="time_ran_out" from="ObstacleCourse" to="FlightInstructor" method="_on_obstacle_course_time_ran_out"]
 [connection signal="timeout" from="ObstacleCourse/Timer" to="ObstacleCourse" method="_on_timer_timeout"]

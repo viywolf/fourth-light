@@ -3,6 +3,7 @@ extends Node3D
 signal course_finished
 signal time_ran_out
 
+var is_course_running: bool = false
 var current_hoop_no: int = 0
 
 func _ready() -> void:
@@ -27,7 +28,6 @@ func start_obstacle_course() -> void:
 	$CanvasLayer/ResultLabel.text = "1"
 	await get_tree().create_timer(1).timeout
 	$CanvasLayer/ResultLabel.text = "Start!"
-	# Mayeb add a countdown?
 	$Timer.start()
 	$CanvasLayer/Label.show()
 	current_hoop_no = 0
@@ -37,8 +37,11 @@ func start_obstacle_course() -> void:
 		
 	$Hoops.get_child(0).is_hoop_active = true
 		
+	is_course_running = true
+		
 	await get_tree().create_timer(1).timeout
 	$CanvasLayer/ResultLabel.hide()
+	
 		
 func update_hoop_progress(hoop_just_passed: int) -> void:
 	$Hoops.get_child(hoop_just_passed).is_hoop_active = false
@@ -65,12 +68,15 @@ func _on_timer_timeout() -> void:
 
 
 func update_label() -> void:
+	if is_course_running == false:
+		$CanvasLayer/ResultLabel.hide()
 	$CanvasLayer/Label.text = str(int($Timer.time_left)) + " | " + str(current_hoop_no) + "/" + str($Hoops.get_child_count())
 
 
 func end_course(has_complete_on_time: bool = true) -> void:
 	self.hide()
 	$CanvasLayer.hide()
+	is_course_running = false
 	$Timer.stop()
 	$Timer.wait_time = 35
 	for i in range($Hoops.get_child_count()):

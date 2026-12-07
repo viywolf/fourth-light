@@ -40,16 +40,16 @@ shape = SubResource("CapsuleShape3D_1vivr")
 [node name="PlayerModel" parent="." unique_id=1166458159 instance=ExtResource("9_vsx6h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77573854, 0)
 
+[node name="GliderModel" parent="PlayerModel" unique_id=1782255306 instance=ExtResource("3_vsx6h")]
+transform = Transform3D(0.59362656, -0.05343521, 0.5919055, -0.40892676, 0.57035035, 0.4616052, -0.43126124, -0.6143656, 0.3770525, -0.515365, -0.06171596, 0.021378279)
+visible = false
+
 [node name="HeadPosition" type="Area3D" parent="." unique_id=2050383787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4895985, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeadPosition" unique_id=2067663216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.046616316, 0)
 shape = SubResource("SphereShape3D_1vivr")
-
-[node name="GliderModel" parent="." unique_id=1782255306 instance=ExtResource("3_vsx6h")]
-transform = Transform3D(0.59362656, -0.05343521, 0.5919055, -0.40892676, 0.57035035, 0.4616052, -0.43126124, -0.6143656, 0.3770525, -0.515365, -0.8374545, 0.021378279)
-visible = false
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1387439767]
 stream = ExtResource("2_g2els")
