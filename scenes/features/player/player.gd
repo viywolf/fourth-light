@@ -214,8 +214,13 @@ func _physics_process(delta: float) -> void:
 func ground_movement(delta: float) -> void:
 	movement_direction.y = 0.0
 	movement_direction = movement_direction.normalized()
+	
+	var sprint_multiplier: float = 1
+	if Input.is_action_pressed("shift"):
+		sprint_multiplier = 1.5
+	
 	if raw_input != Vector2.ZERO:
-		self.velocity = velocity.move_toward(movement_direction * speed, acceleration * delta)
+		self.velocity = velocity.move_toward(movement_direction * speed * sprint_multiplier, acceleration * delta)
 	else:
 		self.velocity = velocity.move_toward(Vector3.ZERO, deceleration * delta)
 	
@@ -230,6 +235,8 @@ func ground_movement(delta: float) -> void:
 		jump_held_time = 0
 		cur_jump_hold_velocity_increase = 0
 		playing_jump_anim = false
+		
+	set_animation_speed(sprint_multiplier)
 		
 	if is_on_floor() and not self.velocity.is_equal_approx(Vector3.ZERO):
 		if $AudioStreamPlayer3D.playing == false:
@@ -302,8 +309,6 @@ func glide_movement(delta: float) -> void:
 			glide_speed_y = move_toward(glide_speed_y, 0, gravity * delta * glide_speed_retainment_rate)
 		else:
 			glide_speed_y -= gravity * delta * glide_speed_retainment_rate
-		
-	#glide_speed -= abs(yaw_difference * delta * glide_turning_speed_decrease)
 	
 	glide_speed = clampf(glide_speed, 0, glide_max_speed)
 	if glide_speed < 2:
@@ -361,6 +366,11 @@ func swim_movement(delta: float) -> void:
 
 
 # Animations
+
+
+func set_animation_speed(new_speed: float) -> void:
+	player_model_animation_player.speed_scale = new_speed
+
 
 func play_animation_idle() -> void:
 	if playing_jump_anim: return
