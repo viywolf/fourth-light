@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjek3hnslh0ng"]
 
 [ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="1_pig7j"]
+[ext_resource type="PackedScene" uid="uid://bac7pyqys42aj" path="res://scenes/features/shop/shop.tscn" id="2_yq8va"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -37,3 +38,6 @@ shape = SubResource("BoxShape3D_8kxrq")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 text = "Chunk 12"
 font_size = 200
+
+[node name="Shop" parent="." unique_id=277820356 instance=ExtResource("2_yq8va")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6490254, 0, -2.2535238)
