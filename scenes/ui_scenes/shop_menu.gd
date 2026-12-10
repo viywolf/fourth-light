@@ -7,9 +7,10 @@ enum{
 
 @onready var grid_container: GridContainer = $ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer
 @onready var item_information_container: Panel = $ItemInformationContainer
-@onready var name_label: Label = $ItemInformationContainer/HBoxContainer/VBoxContainer/NameLabel
-@onready var desc_label: Label = $ItemInformationContainer/HBoxContainer/VBoxContainer/DescLabel
+@onready var name_label: Label = $ItemInformationContainer/HBoxContainer/ScrollContainer/VBoxContainer/NameLabel
+@onready var desc_label: Label = $ItemInformationContainer/HBoxContainer/ScrollContainer/VBoxContainer/DescLabel
 @onready var buy_button: Button = $ItemInformationContainer/HBoxContainer/BuyButton
+@onready var coins_label: Label = $CoinsLabel
 
 @onready var customise_camera: Camera3D = $CustomCamera
 
@@ -30,7 +31,12 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	fill_shop_items_slots()
 	do_starting_camera_animation()
-	$CoinsLabel.text = "Coins: " + str(PlayerInformation.coins)
+	update_coins_amount()
+	
+	if shop_items.size() > 0:
+		show_item_information(shop_items[0])
+	else:
+		print(" Theres nothing in the shop maybe ad d aplehlde r text or somethign")
 	
 
 ## Captures the mouse, enables player movement, and queue itself to be freed
@@ -49,6 +55,7 @@ func do_starting_camera_animation() -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_CUBIC)
 	
+	
 	tween.tween_property(customise_camera, "global_position", get_camera_position(), 5)
 	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 5)
 	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 5)
@@ -61,9 +68,9 @@ func do_starting_camera_animation() -> void:
 
 func get_camera_position() -> Vector3:
 	var target_pos: Vector3 =  base_object.global_position
-	target_pos.x += 0.5
-	target_pos.y += 0.3
-	target_pos.z += 1
+	target_pos.x += 3.5
+	target_pos.y += 1.3
+	target_pos.z += 5
 	
 	return target_pos
 	
@@ -92,15 +99,19 @@ func show_item_information(item: ShopItem) -> void:
 	name_label.text = item.item_name + ": " + str(item.item_cost) + " coins"
 	desc_label.text = item.item_description
 	
-	buy_button.pressed.connect(buy_item.bind())
+	buy_button.pressed.connect(buy_item.bind(item))
 
 
 
-func buy_item(some_property) -> void:
-	if true:
-		# do stuff blah
+func buy_item(item: ShopItem) -> void:
+	if PlayerInformation.coins >= item.item_cost:
+		PlayerInformation.coins -= item.item_cost
 		PlayerInformation.unlocked_wearable_items.push_back(PlayerInformation.WEARABLE_ITEMS[0])
 	
 
 func _on_back_button_pressed() -> void:
 	delete_self()
+
+
+func update_coins_amount() -> void:
+	coins_label.text = "Coins: " + str(PlayerInformation.coins)

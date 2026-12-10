@@ -5,8 +5,6 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_cstew"]
 radius = 2.7918062
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
-
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_1vivr"]
 
 [node name="Shop" type="AnimatableBody3D" unique_id=1044582369]
@@ -17,9 +15,6 @@ object_type = "shop"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=197090177]
 shape = SubResource("SphereShape3D_cstew")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1888917179]
-mesh = SubResource("CylinderMesh_1vivr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1564625781]
 shape = SubResource("CylinderShape3D_1vivr")
