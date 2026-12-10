@@ -21,7 +21,7 @@ var is_initial_camera_animation_complete: bool = false
 
 
 var shop_items: Array[ShopItem]
-
+var shop_item_bought: Array[bool]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

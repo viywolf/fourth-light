@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dlj2x5ulh0dtc"]
+
+[ext_resource type="Script" uid="uid://djardwl2m13lx" path="res://scenes/features/water/water.gd" id="1_25x8g"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1vivr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1vivr"]
+size = Vector3(2.084961, 14.235336, 2.03302)
+
+[node name="Water" type="Node3D" unique_id=1348261833]
+script = ExtResource("1_25x8g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=495205496]
+mesh = SubResource("PlaneMesh_1vivr")
+
+[node name="WaterArea" type="Area3D" parent="." unique_id=213391236]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea" unique_id=192414450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014160156, -7.1168137, -0.017364502)
+shape = SubResource("BoxShape3D_1vivr")
+
+[connection signal="area_entered" from="WaterArea" to="." method="_on_water_area_area_entered"]
+[connection signal="area_exited" from="WaterArea" to="." method="_on_water_area_area_exited"]

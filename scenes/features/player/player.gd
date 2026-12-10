@@ -449,3 +449,7 @@ func change_camera(camera_pov: int) -> void:
 	elif camera_pov == 3:
 		$FirstPersonPOVCamera.is_camera_active = false
 		$PlayerModel.show()
+
+
+func get_head_position() -> Node3D:
+	return $HeadPosition

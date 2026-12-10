@@ -23,6 +23,11 @@ var currently_worn_items: Dictionary[String, String] = {
 }
 
 
+var player_in_water: bool = false
+var player_under_water: bool = false
+var player_on_water: bool = false
+
+
 var coins: int = 50
 
 
