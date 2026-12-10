@@ -17,9 +17,22 @@ func _process(_delta: float) -> void:
 
 func _on_water_area_area_entered(area: Area3D) -> void:
 	if area == player_head_position:
+		print("head into water")
 		is_player_head_under_water = true
+		PlayerInformation.player_on_water = true
 
 
 func _on_water_area_area_exited(area: Area3D) -> void:
 	if area == player_head_position:
+		print("head bye bye water")
 		is_player_head_under_water = false
+		PlayerInformation.player_on_water = false
+		PlayerInformation.player_under_water = false
+
+
+func _on_water_area_body_exited(body: Node3D) -> void:
+	if body == PlayerInformation.player:
+		print("leave water")
+		PlayerInformation.player_in_water = false
+		PlayerInformation.player_under_water = false
+		PlayerInformation.player_on_water = false

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://h6h8ctg5gh38" path="res://scenes/chunks/chunk_4.tscn" id="10_trceg"]
 [ext_resource type="PackedScene" uid="uid://dln51m4qm872o" path="res://scenes/chunks/chunk_8.tscn" id="11_trceg"]
 [ext_resource type="Script" uid="uid://mkcae3g6wghq" path="res://scenes/features/interactions/interactable_objects/object_spawner.gd" id="12_trceg"]
+[ext_resource type="PackedScene" uid="uid://dlj2x5ulh0dtc" path="res://scenes/features/water/water.tscn" id="13_a8y0u"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -110,6 +111,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 24)
 
 [node name="ObjectSpawner" type="Node3D" parent="World" unique_id=2012987707 groups=["saveables"]]
 script = ExtResource("12_trceg")
+
+[node name="Water" type="Node3D" parent="World" unique_id=829325182]
+
+[node name="Water" parent="World/Water" unique_id=1348261833 instance=ExtResource("13_a8y0u")]
+transform = Transform3D(16.136772, 0, 0, 0, 2.29, 0, 0, 0, 10.286, 0, -0.21410084, 21.935322)
 
 [node name="SetChunkPositionInEditor" type="Node" parent="." unique_id=64842817 node_paths=PackedStringArray("node_to_change")]
 script = ExtResource("7_85g3d")

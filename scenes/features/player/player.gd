@@ -68,14 +68,9 @@ var previous_yaw: float = 0
 
 #region - Swimming Variables
 
-var is_swimming := false
-var is_underwater := false
-
-var is_head_under_water := false
 var bob_velocity: float = 30
 
 var is_diving := false
-var has_dived := false
 var dive_timer: float = 0
 var dive_time: float = 1
 var dive_speed: float = 15
@@ -83,7 +78,7 @@ var dive_speed: float = 15
 var swim_speed: float = 10
 var swim_acceleration: float = 6
 var swim_deceleration: float = 8
-var swim_rise_speed: float = 0.2
+var swim_rise_speed: float = 2
 var swim_sink_speed: float = 0.1
 var swim_max_vertical_speed: float = 10
 
@@ -162,33 +157,21 @@ func _physics_process(delta: float) -> void:
 		
 		
 	# Swimming
-	
-	is_swimming = false
-	is_head_under_water = false
-	
-	for node in get_tree().get_nodes_in_group("Water"):
-		if node.get_node("Area3D").overlaps_body(self):
-			is_swimming = true
-			stop_gliding()
 			
-		if node.get_node("Area3D").overlaps_area($HeadPosition):
-			is_head_under_water = true
-			
-	if is_head_under_water == false and is_diving == false:
-		has_dived = false
-			
-	if Input.is_action_just_pressed("movement_ability") and is_swimming:
+	if Input.is_action_just_pressed("movement_ability") and PlayerInformation.player_in_water:
 		is_diving = true
+		PlayerInformation.player_on_water = false
+		PlayerInformation.player_under_water = true
 		dive_timer = dive_time
 		
 	
 	if is_diving:
 		dive_into_water(delta)
 		swim_movement(delta)
-	elif is_swimming and !has_dived:
+	elif PlayerInformation.player_on_water:
 		stay_above_water(delta)
 		swim_movement(delta)
-	elif is_swimming:
+	elif PlayerInformation.player_in_water:
 		swim_movement(delta)
 	elif is_gliding:
 		glide_movement(delta)
@@ -330,10 +313,13 @@ func stop_gliding() -> void:
 
 
 func stay_above_water(delta: float) -> void:
-	if is_head_under_water:
-		self.velocity.y += bob_velocity * delta
-	else:
-		self.velocity.y -= gravity * delta
+	if PlayerInformation.player_on_water:
+		self.velocity.y = 0
+	# Do something to stay above water
+	#if PlayerInformation.player_under_water:
+	#	self.velocity.y += bob_velocity * delta
+	#else:
+	#	self.velocity.y -= gravity * delta
 	play_animation_swim_idle()
 
 
@@ -342,7 +328,7 @@ func dive_into_water(delta: float) -> void:
 	dive_timer -= delta
 	if dive_timer <= 0:
 		is_diving = false
-		has_dived = true
+		PlayerInformation.player_under_water = true
 
 	
 func swim_movement(delta: float) -> void:

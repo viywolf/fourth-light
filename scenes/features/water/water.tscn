@@ -21,3 +21,4 @@ shape = SubResource("BoxShape3D_1vivr")
 
 [connection signal="area_entered" from="WaterArea" to="." method="_on_water_area_area_entered"]
 [connection signal="area_exited" from="WaterArea" to="." method="_on_water_area_area_exited"]
+[connection signal="body_exited" from="WaterArea" to="." method="_on_water_area_body_exited"]
