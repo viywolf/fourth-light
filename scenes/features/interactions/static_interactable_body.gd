@@ -7,7 +7,7 @@ extends AnimatableBody3D
 
 var object_id: String
 
-## Remember to add a collision shape for it to be detected
+## Remember to add a collision shape for it to be detected and also add it to the group interactables
 @abstract func do_interaction() -> bool
 
 func _ready() -> void:

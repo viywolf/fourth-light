@@ -52,11 +52,6 @@ func interact() -> void:
 				# (one time interact)
 				if node.do_interaction() == true:
 					delete_interactable_button(body_interacted_with)
-				# Else if its false, keep the button on screen
-				# Multi interact or failed somehow
-				else:
-					pass
-					delete_interactable_button(body_interacted_with)
 			else:
 				node.queue_free()
 				print("This node has no interaction method")

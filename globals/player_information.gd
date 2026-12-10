@@ -23,9 +23,13 @@ var currently_worn_items: Dictionary[String, String] = {
 }
 
 
+var coins: int = 50
+
+
 func save() -> Dictionary:
 	return {
 		"filename": self.scene_file_path,
+		"coins": coins,
 		"currently_worn_item_head": currently_worn_items["head"],
 	}
 
@@ -37,3 +41,5 @@ func load_data() -> void:
 		match key:
 			"currently_worn_item_head":
 				self.currently_worn_items["head"] = data[key]
+			"coins": 
+				coins = data[key]

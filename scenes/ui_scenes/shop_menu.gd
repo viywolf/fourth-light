@@ -1,5 +1,10 @@
 extends CanvasLayer
 
+enum{
+	NAME, DESC, COST, ITEM_FILE, ITEM_PREVIEW_FILE
+}
+
+
 @onready var grid_container: GridContainer = $ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer
 @onready var item_information_container: Panel = $ItemInformationContainer
 @onready var name_label: Label = $ItemInformationContainer/HBoxContainer/VBoxContainer/NameLabel
@@ -13,6 +18,10 @@ extends CanvasLayer
 var player: CharacterBody3D
 var is_initial_camera_animation_complete: bool = false
 
+
+var shop_items: Array[ShopItem]
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameStatus.is_important_ui_active = true
@@ -21,7 +30,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	fill_shop_items_slots()
 	do_starting_camera_animation()
-	print("ajsflsalk")
+	$CoinsLabel.text = "Coins: " + str(PlayerInformation.coins)
 	
 
 ## Captures the mouse, enables player movement, and queue itself to be freed
@@ -38,11 +47,11 @@ func do_starting_camera_animation() -> void:
 	
 	var tween := get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)
-	tween.set_trans(Tween.TRANS_ELASTIC)
+	tween.set_trans(Tween.TRANS_CUBIC)
 	
-	tween.tween_property(customise_camera, "global_position", get_camera_position(), 2)
-	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 2)
-	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 2)
+	tween.tween_property(customise_camera, "global_position", get_camera_position(), 5)
+	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 5)
+	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 5)
 	
 	player.play_animation_idle()
 	
@@ -62,10 +71,10 @@ func get_camera_position() -> Vector3:
 
 func fill_shop_items_slots() -> void:
 	# Add other unlocked wearables
-	for i in range(PlayerInformation.unlocked_wearable_items.size()):
-		var cur_item: Array = PlayerInformation.unlocked_wearable_items[i]
+	for i in range(shop_items.size()):
+		var cur_item: ShopItem = shop_items[i]
 		var new_button = Button.new()
-		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
+		new_button.text = cur_item.item_name
 		
 		new_button.size_flags_horizontal = Control.SIZE_FILL
 		new_button.size_flags_vertical = Control.SIZE_FILL
@@ -77,18 +86,19 @@ func fill_shop_items_slots() -> void:
 		grid_container.add_child(new_button)
 
 
-func show_item_information(item_array: Array) -> void:
+func show_item_information(item: ShopItem) -> void:
 	item_information_container.show()
 	
-	name_label.text = item_array[PlayerInformation.WearableItems.NAME]
-	desc_label.text = item_array[PlayerInformation.WearableItems.DESCRIPTION]
+	name_label.text = item.item_name + ": " + str(item.item_cost) + " coins"
+	desc_label.text = item.item_description
 	
 	buy_button.pressed.connect(buy_item.bind())
 
 
 
 func buy_item(some_property) -> void:
-	if true: # if item is wearable
+	if true:
+		# do stuff blah
 		PlayerInformation.unlocked_wearable_items.push_back(PlayerInformation.WEARABLE_ITEMS[0])
 	
 

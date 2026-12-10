@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="1_pig7j"]
 [ext_resource type="PackedScene" uid="uid://bac7pyqys42aj" path="res://scenes/features/shop/shop.tscn" id="2_yq8va"]
+[ext_resource type="Script" uid="uid://cfu8qcs5efdyc" path="res://scenes/features/shop/shop_item.gd" id="3_wwe8e"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -22,6 +23,13 @@ shader_parameter/noiseScale = 20.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kxrq"]
 size = Vector3(16, 2, 16)
 
+[sub_resource type="Resource" id="Resource_yq8va"]
+script = ExtResource("3_wwe8e")
+item_name = "Apple"
+item_description = "Its an apple. Theres appletrees evrytwhere but this shops sellingit for mcuh fmore for augh i can t tye"
+item_cost = 5
+metadata/_custom_type_script = "uid://cfu8qcs5efdyc"
+
 [node name="Chunk12" type="Node3D" unique_id=217654621]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061174509]
@@ -39,5 +47,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 text = "Chunk 12"
 font_size = 200
 
-[node name="Shop" parent="." unique_id=277820356 instance=ExtResource("2_yq8va")]
+[node name="Shop" parent="." unique_id=277820356 groups=["interactables"] instance=ExtResource("2_yq8va")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6490254, 0, -2.2535238)
+items_sold = Array[ExtResource("3_wwe8e")]([SubResource("Resource_yq8va")])
