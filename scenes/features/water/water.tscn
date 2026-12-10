@@ -1,8 +1,44 @@
 [gd_scene format=3 uid="uid://dlj2x5ulh0dtc"]
 
 [ext_resource type="Script" uid="uid://djardwl2m13lx" path="res://scenes/features/water/water.gd" id="1_25x8g"]
+[ext_resource type="Shader" uid="uid://iclg60y0of4u" path="res://scenes/features/water/water.gdshader" id="2_fnoc0"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1vivr"]
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2xudt"]
+noise_type = 3
+frequency = 0.0026
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fnoc0"]
+noise = SubResource("FastNoiseLite_2xudt")
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aoasa"]
+noise_type = 3
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2xudt"]
+noise = SubResource("FastNoiseLite_aoasa")
+normalize = false
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i5wto"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gcxsb"]
+noise = SubResource("FastNoiseLite_i5wto")
+normalize = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vsx6h"]
+render_priority = 0
+shader = ExtResource("2_fnoc0")
+shader_parameter/albedo = Color(0.06857701, 0.45816886, 0.6267803, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.466000022135
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_2xudt")
+shader_parameter/texture_normal2 = SubResource("NoiseTexture2D_gcxsb")
+shader_parameter/normal_map = SubResource("NoiseTexture2D_fnoc0")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1vivr"]
 size = Vector3(2.084961, 14.235336, 2.03302)
@@ -12,6 +48,7 @@ script = ExtResource("1_25x8g")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=495205496]
 mesh = SubResource("PlaneMesh_1vivr")
+surface_material_override/0 = SubResource("ShaderMaterial_vsx6h")
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=213391236]
 

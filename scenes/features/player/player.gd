@@ -27,6 +27,8 @@ var deceleration: float = 50
 var last_move_direction: Vector3 = Vector3.BACK
 var last_travelled_position: Vector3
 
+var saved_position: Vector3
+
 #region - Jumping Variables
 
 var jump_held_time: float = 0
@@ -79,7 +81,7 @@ var swim_speed: float = 10
 var swim_acceleration: float = 6
 var swim_deceleration: float = 8
 var swim_rise_speed: float = 2
-var swim_sink_speed: float = 0.1
+var swim_sink_speed: float = 1
 var swim_max_vertical_speed: float = 10
 
 #endregion
@@ -125,6 +127,9 @@ func _physics_process(delta: float) -> void:
 		
 	if is_movement_disabled:
 		return
+		
+	if is_gliding == false and PlayerInformation.player_in_water == false:
+		saved_position = self.global_position
 		
 	var current_camera: Camera3D = get_viewport().get_camera_3d()
 		
@@ -315,11 +320,8 @@ func stop_gliding() -> void:
 func stay_above_water(delta: float) -> void:
 	if PlayerInformation.player_on_water:
 		self.velocity.y = 0
-	# Do something to stay above water
-	#if PlayerInformation.player_under_water:
-	#	self.velocity.y += bob_velocity * delta
-	#else:
-	#	self.velocity.y -= gravity * delta
+	if PlayerInformation.player_head_under_water:
+		self.velocity.y = bob_velocity * delta
 	play_animation_swim_idle()
 
 
@@ -340,10 +342,11 @@ func swim_movement(delta: float) -> void:
 		self.velocity = velocity.move_toward(Vector3.ZERO, swim_deceleration * delta)
 		play_animation_swim_idle()
 	
-	if Input.is_action_pressed("jump"):
-		self.velocity.y += swim_rise_speed
-	elif Input.is_action_pressed("shift"):
-		self.velocity.y -= swim_sink_speed
+	if PlayerInformation.player_under_water:
+		if Input.is_action_pressed("jump"):
+			self.velocity.y += swim_rise_speed
+		elif Input.is_action_pressed("shift"):
+			self.velocity.y -= swim_sink_speed
 		
 	self.velocity.y = clampf(self.velocity.y, -swim_max_vertical_speed, swim_max_vertical_speed)
 		
@@ -406,9 +409,9 @@ func _on_ledge_collider_is_on_ledge(is_on_ledge: bool) -> void:
 func save() -> Dictionary:
 	return {
 		"filename": self.scene_file_path,
-		"position_x": self.global_position.x,
-		"position_y": self.global_position.y,
-		"position_z": self.global_position.z,
+		"position_x": self.saved_position.x,
+		"position_y": self.saved_position.y,
+		"position_z": self.saved_position.z,
 		"is_gliding_enabled": self.is_gliding_enabled,
 	}
 
