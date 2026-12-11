@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0rwyqi63su6t" path="res://scenes/ui_scenes/title_screen.gd" id="1_fgkus"]
 [ext_resource type="Texture2D" uid="uid://ig7rr3tg5ay0" path="res://assets/Skybox.png" id="2_sa3yf"]
+[ext_resource type="Texture2D" uid="uid://3j75eeromfwj" path="res://assets/ui/Fourth_Light_Logo.png" id="3_gbtet"]
 [ext_resource type="AudioStream" uid="uid://drw72i3aywm4w" path="res://assets/audio/sfx/click.mp3" id="3_s4lrb"]
 
 [node name="TitleScreen" type="Node2D" unique_id=1466945169]
@@ -70,19 +71,17 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="GameTitleLabel" type="Label" parent="MainTitleScreen/ButtonsContainer" unique_id=669459915]
+[node name="Control" type="Control" parent="MainTitleScreen/ButtonsContainer" unique_id=2097274189]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5947438, 0.4408727, 0.14106917, 1)
-theme_override_font_sizes/font_size = 50
-text = "Fourth Light"
+size_flags_vertical = 3
+
+[node name="GameTitle" type="Sprite2D" parent="MainTitleScreen/ButtonsContainer" unique_id=640961833]
+position = Vector2(87.99999, 224)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("3_gbtet")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainTitleScreen/ButtonsContainer" unique_id=1976533645]
 layout_mode = 2
-
-[node name="Spacer2" type="Control" parent="MainTitleScreen/ButtonsContainer/HBoxContainer" unique_id=416135023]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainTitleScreen/ButtonsContainer/HBoxContainer" unique_id=1388424951]
 layout_mode = 2
@@ -103,15 +102,6 @@ text = "Settings"
 [node name="QuitButton" type="Button" parent="MainTitleScreen/ButtonsContainer/HBoxContainer/VBoxContainer" unique_id=14813805]
 layout_mode = 2
 text = "Quit"
-
-[node name="Spacer" type="Control" parent="MainTitleScreen/ButtonsContainer/HBoxContainer" unique_id=1701802024]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Spacer" type="Control" parent="MainTitleScreen/ButtonsContainer" unique_id=1498560750]
-layout_mode = 2
-size_flags_vertical = 3
 
 [node name="Spacer3" type="Control" parent="MainTitleScreen/ButtonsContainer" unique_id=1556658901]
 custom_minimum_size = Vector2(0, 80)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djardwl2m13lx" path="res://scenes/features/water/water.gd" id="1_25x8g"]
 [ext_resource type="Shader" uid="uid://iclg60y0of4u" path="res://scenes/features/water/water.gdshader" id="2_fnoc0"]
+[ext_resource type="Shader" uid="uid://b42i2xc24ladr" path="res://shaders/colour.gdshader" id="3_2xudt"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1vivr"]
 subdivide_width = 32
@@ -43,19 +44,36 @@ shader_parameter/normal_map = SubResource("NoiseTexture2D_fnoc0")
 [sub_resource type="BoxShape3D" id="BoxShape3D_1vivr"]
 size = Vector3(2.084961, 14.235336, 2.03302)
 
+[sub_resource type="BoxMesh" id="BoxMesh_1vivr"]
+size = Vector3(2.085, 14.235, 2.033)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fnoc0"]
+render_priority = 0
+shader = ExtResource("3_2xudt")
+shader_parameter/colour = Color(0.8992584, 0.8992584, 0.8992584, 1)
+shader_parameter/colour2 = Color(0.45999998, 0.9639999, 1, 1)
+shader_parameter/alpha = 0.8
+shader_parameter/noiseScale = 20.0
+
 [node name="Water" type="Node3D" unique_id=1348261833]
 script = ExtResource("1_25x8g")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=495205496]
+[node name="WaterSurface" type="MeshInstance3D" parent="." unique_id=495205496]
 mesh = SubResource("PlaneMesh_1vivr")
 surface_material_override/0 = SubResource("ShaderMaterial_vsx6h")
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=213391236]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea" unique_id=192414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014160156, -7.1168137, -0.017364502)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.117, 0)
 shape = SubResource("BoxShape3D_1vivr")
+
+[node name="WaterMeshBody" type="MeshInstance3D" parent="." unique_id=689012062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.157, 0)
+mesh = SubResource("BoxMesh_1vivr")
+surface_material_override/0 = SubResource("ShaderMaterial_fnoc0")
 
 [connection signal="area_entered" from="WaterArea" to="." method="_on_water_area_area_entered"]
 [connection signal="area_exited" from="WaterArea" to="." method="_on_water_area_area_exited"]
+[connection signal="body_entered" from="WaterArea" to="." method="_on_water_area_body_entered"]
 [connection signal="body_exited" from="WaterArea" to="." method="_on_water_area_body_exited"]

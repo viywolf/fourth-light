@@ -3,6 +3,7 @@ render_mode cull_disabled;
 
 uniform vec3 colour: source_color;
 uniform vec3 colour2: source_color;
+uniform float alpha = 1.0;
 uniform sampler2D noise;
 uniform float noiseScale = 20.0;
 
@@ -15,6 +16,7 @@ void vertex() {
 void fragment() {
 	vec3 noiseLevel = texture(noise, worldPos.xz / noiseScale).rgb;
 	ALBEDO = mix(colour, colour2, UV.y) * mix(colour, colour2, noiseLevel.r);
+	ALPHA = alpha;
 	if (!FRONT_FACING){
 		NORMAL = -NORMAL;
 	}

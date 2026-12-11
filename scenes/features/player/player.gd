@@ -70,7 +70,7 @@ var previous_yaw: float = 0
 
 #region - Swimming Variables
 
-var bob_velocity: float = 30
+var bob_velocity: float = 5
 
 var is_diving := false
 var dive_timer: float = 0
@@ -80,8 +80,8 @@ var dive_speed: float = 15
 var swim_speed: float = 10
 var swim_acceleration: float = 6
 var swim_deceleration: float = 8
-var swim_rise_speed: float = 2
-var swim_sink_speed: float = 1
+var swim_rise_speed: float = 1
+var swim_sink_speed: float = 0.5
 var swim_max_vertical_speed: float = 10
 
 #endregion
@@ -171,6 +171,7 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if is_diving:
+		print("dive????")
 		dive_into_water(delta)
 		swim_movement(delta)
 	elif PlayerInformation.player_on_water:
@@ -211,6 +212,9 @@ func ground_movement(delta: float) -> void:
 		self.velocity = velocity.move_toward(movement_direction * speed * sprint_multiplier, acceleration * delta)
 	else:
 		self.velocity = velocity.move_toward(Vector3.ZERO, deceleration * delta)
+		
+	if PlayerInformation.player_in_water:
+		self.velocity /= 5
 	
 	if is_on_floor() == false:
 		self.velocity.y = move_toward(self.velocity.y, -gravity, gravity * delta)
@@ -320,7 +324,7 @@ func stop_gliding() -> void:
 func stay_above_water(delta: float) -> void:
 	if PlayerInformation.player_on_water:
 		self.velocity.y = 0
-	if PlayerInformation.player_head_under_water:
+	if PlayerInformation.player_head_under_water and PlayerInformation.player_under_water == false:
 		self.velocity.y = bob_velocity * delta
 	play_animation_swim_idle()
 
@@ -330,7 +334,6 @@ func dive_into_water(delta: float) -> void:
 	dive_timer -= delta
 	if dive_timer <= 0:
 		is_diving = false
-		PlayerInformation.player_under_water = true
 
 	
 func swim_movement(delta: float) -> void:

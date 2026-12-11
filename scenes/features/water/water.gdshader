@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode specular_toon;
+render_mode specular_toon, cull_disabled;
 
 uniform vec3 albedo: source_color;
 uniform float metallic: hint_range(0.0, 1.0) = 0;
@@ -24,6 +24,7 @@ void fragment() {
 	METALLIC = metallic;
 	ROUGHNESS = roughness;
 	NORMAL_MAP = normal_blend;
+	ALPHA = 0.8;
 }
 
 //void light() {

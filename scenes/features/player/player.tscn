@@ -15,7 +15,7 @@ radius = 0.20751953
 height = 1.4424133
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1vivr"]
-radius = 0.19705482
+radius = 0.05
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8vrlf"]
 radius = 2.7951906
