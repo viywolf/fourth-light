@@ -76,10 +76,10 @@ func fill_wearable_items_slots() -> void:
 	grid_container.add_child(new_button)
 	
 	# Add other unlocked wearables
-	for i in range(PlayerInformation.unlocked_wearable_items.size()):
-		var cur_item: Array = PlayerInformation.unlocked_wearable_items[i]
+	for i in range(Items.unlocked_wearable_items.size()):
+		var cur_item: Array = Items.unlocked_wearable_items[i]
 		new_button = Button.new()
-		new_button.text = cur_item[PlayerInformation.WearableItems.NAME]
+		new_button.text = cur_item[Items.WearableItems.NAME]
 		
 		new_button.size_flags_horizontal = Control.SIZE_FILL
 		new_button.size_flags_vertical = Control.SIZE_FILL
@@ -94,10 +94,10 @@ func fill_wearable_items_slots() -> void:
 func show_item_information(item_array: Array) -> void:
 	item_information_container.show()
 	
-	name_label.text = item_array[PlayerInformation.WearableItems.NAME]
-	desc_label.text = item_array[PlayerInformation.WearableItems.DESCRIPTION]
+	name_label.text = item_array[Items.WearableItems.NAME]
+	desc_label.text = item_array[Items.WearableItems.DESCRIPTION]
 	
-	wear_button.pressed.connect(wear_item.bind(item_array[PlayerInformation.WearableItems.POSITION], item_array[PlayerInformation.WearableItems.FILE]))
+	wear_button.pressed.connect(wear_item.bind(item_array[Items.WearableItems.POSITION], item_array[Items.WearableItems.FILE]))
 
 
 ## Calls the wear_item function on player's WornItems node

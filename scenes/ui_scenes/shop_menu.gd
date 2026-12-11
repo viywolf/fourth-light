@@ -106,7 +106,7 @@ func show_item_information(item: ShopItem) -> void:
 func buy_item(item: ShopItem) -> void:
 	if PlayerInformation.coins >= item.item_cost:
 		PlayerInformation.coins -= item.item_cost
-		PlayerInformation.unlocked_wearable_items.push_back(PlayerInformation.WEARABLE_ITEMS[0])
+		Items.unlocked_wearable_items.push_back(Items.WEARABLE_ITEMS[0])
 	
 
 func _on_back_button_pressed() -> void:
