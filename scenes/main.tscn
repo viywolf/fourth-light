@@ -14,12 +14,78 @@
 [ext_resource type="PackedScene" uid="uid://dln51m4qm872o" path="res://scenes/chunks/chunk_8.tscn" id="11_trceg"]
 [ext_resource type="Script" uid="uid://mkcae3g6wghq" path="res://scenes/features/interactions/interactable_objects/object_spawner.gd" id="12_trceg"]
 [ext_resource type="PackedScene" uid="uid://dlj2x5ulh0dtc" path="res://scenes/features/water/water.tscn" id="13_a8y0u"]
+[ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="15_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://28jc4ximb2vq" path="res://assets/blender/exports/grass_bunch.glb" id="16_muem4"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8kxrq"]
 size = Vector3(16, 2, 16)
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_dp3eg"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+max_regions = 64
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ld40"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_gqmmt"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_0ld40")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4jb2v"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_58jwp"]
+noise = SubResource("FastNoiseLite_4jb2v")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8mpxp"]
+render_priority = 0
+shader = ExtResource("15_jbj1t")
+shader_parameter/colour = Color(0.63872033, 0.68965715, 0.3445679, 1)
+shader_parameter/colour2 = Color(0.105440564, 0.25621927, 0.27940604, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_58jwp")
+shader_parameter/noiseScale = 20.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_yc10j"]
+name = "Grass"
+id = 1
+enabled = false
+scene_file = ExtResource("16_muem4")
+density = 10.0
+cast_shadows = 0
+material_override = SubResource("ShaderMaterial_8mpxp")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_jscy8"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_gqmmt"), SubResource("Terrain3DMeshAsset_yc10j")])
 
 [node name="Main" type="Node3D" unique_id=404240586]
 
@@ -121,3 +187,12 @@ transform = Transform3D(16.136772, 0, 0, 0, 2.29, 0, 0, 0, 10.286, 0, -0.2141008
 script = ExtResource("7_85g3d")
 node_to_change = NodePath("../World/ChunksPlaceholder/Chunk12")
 chunk_number = 12
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1304799794]
+data_directory = "res://terrain3d/data"
+material = SubResource("Terrain3DMaterial_dp3eg")
+assets = SubResource("Terrain3DAssets_jscy8")
+displacement_sharpness = 0.5
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
