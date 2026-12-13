@@ -20,6 +20,6 @@ func _on_obstacle_course_course_finished() -> void:
 
 
 func _on_obstacle_course_time_ran_out() -> void:
-	if conditions["course_complete"] == false:
+	if conditions.get_or_add("course_complete", false) == false:
 		conditions["course_failed"] = true
 	PlayerInformation.player.is_gliding_temp_enabled = false

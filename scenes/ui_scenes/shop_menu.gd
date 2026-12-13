@@ -99,14 +99,20 @@ func show_item_information(item: ShopItem) -> void:
 	name_label.text = item.item_name + ": " + str(item.item_cost) + " coins"
 	desc_label.text = item.item_description
 	
+	buy_button.pressed.disconnect(buy_item)
 	buy_button.pressed.connect(buy_item.bind(item))
 
 
 
+enum WearableItems{
+	NAME, DESCRIPTION, POSITION, FILE
+}
+
 func buy_item(item: ShopItem) -> void:
 	if PlayerInformation.coins >= item.item_cost:
 		PlayerInformation.coins -= item.item_cost
-		Items.unlocked_wearable_items.push_back(Items.WEARABLE_ITEMS[0])
+		var item_info_array: Array = [item.item_name, item.item_description, item.item_type, item.item_file]
+		Items.unlocked_wearable_items.push_back(item_info_array)
 	
 
 func _on_back_button_pressed() -> void:

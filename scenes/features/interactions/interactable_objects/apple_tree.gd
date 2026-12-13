@@ -23,7 +23,6 @@ func shake_tree() -> void:
 		apples_left -= 1
 		
 	await tween.finished
-	PlayerInformation.player_controller.get_node("InteractionUI").add_interactable_button(self.object_id, str(self), self.object_type)
 	
 
 

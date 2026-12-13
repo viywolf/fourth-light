@@ -31,6 +31,13 @@ item_description = "Its an apple. Theres appletrees evrytwhere but this shops se
 item_cost = 5
 metadata/_custom_type_script = "uid://cfu8qcs5efdyc"
 
+[sub_resource type="Resource" id="Resource_cstew"]
+script = ExtResource("3_wwe8e")
+item_name = "Straw Hat"
+item_description = "A hat that claims to be made of straw, but suspiciously looks like mud."
+item_cost = 30
+metadata/_custom_type_script = "uid://cfu8qcs5efdyc"
+
 [node name="Chunk12" type="Node3D" unique_id=217654621]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061174509]
@@ -50,6 +57,6 @@ font_size = 200
 
 [node name="Shop" parent="." unique_id=277820356 groups=["interactables"] instance=ExtResource("2_yq8va")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6490254, 0, -2.2535238)
-items_sold = Array[ExtResource("3_wwe8e")]([SubResource("Resource_yq8va")])
+items_sold = Array[ExtResource("3_wwe8e")]([SubResource("Resource_yq8va"), SubResource("Resource_cstew")])
 
 [node name="shop" parent="Shop" unique_id=575259517 instance=ExtResource("4_70bf1")]
