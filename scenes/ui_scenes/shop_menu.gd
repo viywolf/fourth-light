@@ -4,8 +4,9 @@ enum{
 	NAME, DESC, COST, ITEM_FILE, ITEM_PREVIEW_FILE
 }
 
-
-@onready var grid_container: GridContainer = $ShopItemsContainer/ScrollContainer/VBoxContainer/GridContainer
+@onready var items_to_buy_grid_container: GridContainer = $ShopItemsContainer/ScrollContainer/VBoxContainer/ItemsToBuyGridContainer
+@onready var sell_label: Label = $ShopItemsContainer/ScrollContainer/VBoxContainer/SellLabel
+@onready var items_to_sell_grid_container: GridContainer = $ShopItemsContainer/ScrollContainer/VBoxContainer/ItemsToSellGridContainer
 @onready var item_information_container: Panel = $ItemInformationContainer
 @onready var name_label: Label = $ItemInformationContainer/HBoxContainer/ScrollContainer/VBoxContainer/NameLabel
 @onready var desc_label: Label = $ItemInformationContainer/HBoxContainer/ScrollContainer/VBoxContainer/DescLabel
@@ -20,7 +21,7 @@ var player: CharacterBody3D
 var is_initial_camera_animation_complete: bool = false
 
 
-var shop_items: Array[ShopItem]
+var shop_items_to_buy: Array[ShopItem]
 var shop_item_bought: Array[bool]
 
 # Called when the node enters the scene tree for the first time.
@@ -33,10 +34,27 @@ func _ready() -> void:
 	do_starting_camera_animation()
 	update_coins_amount()
 	
-	if shop_items.size() > 0:
-		show_item_information(shop_items[0])
+	if shop_items_to_buy.size() > 0:
+		show_item_information(shop_items_to_buy[0])
 	else:
 		print(" Theres nothing in the shop maybe ad d aplehlde r text or somethign")
+		
+	if ItemInteractions.is_holding_item:
+		var new_button = Button.new()
+		new_button.text = ItemInteractions.held_item.name
+		
+		new_button.size_flags_horizontal = Control.SIZE_FILL
+		new_button.size_flags_vertical = Control.SIZE_FILL
+		
+		new_button.custom_minimum_size = Vector2(140, 140)
+		
+		var item_sell_cost: int = 5
+		new_button.pressed.connect(show_sell_item_information.bind(item_sell_cost))
+		
+		items_to_sell_grid_container.add_child(new_button)
+	else:
+		sell_label.hide()
+		items_to_sell_grid_container.hide()
 	
 
 ## Captures the mouse, enables player movement, and queue itself to be freed
@@ -49,6 +67,8 @@ func delete_self() -> void:
 
 func do_starting_camera_animation() -> void:
 	customise_camera.global_transform = get_viewport().get_camera_3d().global_transform
+	print(get_viewport().get_camera_3d())
+	print(get_viewport().get_camera_3d().global_transform)
 	customise_camera.make_current()
 	
 	var tween := get_tree().create_tween()
@@ -78,8 +98,8 @@ func get_camera_position() -> Vector3:
 
 func fill_shop_items_slots() -> void:
 	# Add other unlocked wearables
-	for i in range(shop_items.size()):
-		var cur_item: ShopItem = shop_items[i]
+	for i in range(shop_items_to_buy.size()):
+		var cur_item: ShopItem = shop_items_to_buy[i]
 		var new_button = Button.new()
 		new_button.text = cur_item.item_name
 		
@@ -90,7 +110,7 @@ func fill_shop_items_slots() -> void:
 		
 		new_button.pressed.connect(show_item_information.bind(cur_item))
 		
-		grid_container.add_child(new_button)
+		items_to_buy_grid_container.add_child(new_button)
 
 
 func show_item_information(item: ShopItem) -> void:
@@ -99,9 +119,20 @@ func show_item_information(item: ShopItem) -> void:
 	name_label.text = item.item_name + ": " + str(item.item_cost) + " coins"
 	desc_label.text = item.item_description
 	
-	buy_button.pressed.disconnect(buy_item)
+	if buy_button.has_connections("pressed"):
+		buy_button.pressed.disconnect(buy_item)
 	buy_button.pressed.connect(buy_item.bind(item))
 
+
+func show_sell_item_information(sell_cost: int) -> void:
+	item_information_container.show()
+	
+	name_label.text = ItemInteractions.held_item.object_type
+	desc_label.text = "Sell for " + str(sell_cost) + " coins"
+	
+	if buy_button.has_connections("pressed"):
+		buy_button.pressed.disconnect(buy_item)
+	buy_button.pressed.connect(sell_item)
 
 
 enum WearableItems{
@@ -113,7 +144,20 @@ func buy_item(item: ShopItem) -> void:
 		PlayerInformation.coins -= item.item_cost
 		var item_info_array: Array = [item.item_name, item.item_description, item.item_type, item.item_file]
 		Items.unlocked_wearable_items.push_back(item_info_array)
+		update_coins_amount()
 	
+
+func sell_item(sell_amount: int) -> void:
+	if ItemInteractions.is_holding_item:
+		ItemInteractions.delete_held_item(ItemInteractions.held_item)
+		PlayerInformation.coins += sell_amount
+		update_coins_amount()
+		for child: Node in items_to_sell_grid_container.get_children():
+			child.queue_free()
+	else:
+		printerr("Not holding anything?")
+
+
 
 func _on_back_button_pressed() -> void:
 	delete_self()
