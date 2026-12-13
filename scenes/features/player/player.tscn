@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dtiyp1n45fygy" path="res://scenes/features/player/ledge_collider.gd" id="6_1xvir"]
 [ext_resource type="Script" uid="uid://bb0h4itd43e2d" path="res://scenes/features/player/worn_items.gd" id="7_lbei1"]
 [ext_resource type="Script" uid="uid://c73f3154e4hwm" path="res://scenes/features/player/first_person_pov_camera.gd" id="8_lbei1"]
-[ext_resource type="PackedScene" uid="uid://dkydqpc6p3wab" path="res://assets/blender/straw_hat.blend" id="9_o0tyt"]
 [ext_resource type="PackedScene" uid="uid://38h46wgc8w4v" path="res://assets/blender/exports/player.glb" id="9_vsx6h"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
@@ -92,8 +91,6 @@ script = ExtResource("7_lbei1")
 
 [node name="Head" type="Node3D" parent="WornItems/WornItemsPositions" unique_id=1029668966]
 transform = Transform3D(1, 0, 0, 0, 0.96118903, 0.27589053, 0, -0.27589053, 0.96118903, 0, 0.6566912, 0.07117814)
-
-[node name="straw_hat" parent="WornItems/WornItemsPositions/Head" unique_id=598848781 instance=ExtResource("9_o0tyt")]
 
 [node name="FirstPersonPOVCamera" type="Camera3D" parent="." unique_id=2089623498]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.51955247, 0.35179776)

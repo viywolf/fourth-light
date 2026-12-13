@@ -41,7 +41,7 @@ func do_starting_camera_animation() -> void:
 	tween.set_trans(Tween.TRANS_ELASTIC)
 	
 	tween.tween_property(customise_camera, "global_position", get_camera_position(), 2)
-	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 2)
+	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3.ZERO, 2)
 	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 2)
 	
 	player.play_animation_idle()
@@ -77,7 +77,7 @@ func fill_wearable_items_slots() -> void:
 	
 	# Add other unlocked wearables
 	for i in range(Items.unlocked_wearable_items.size()):
-		var cur_item: Array = Items.unlocked_wearable_items[i]
+		var cur_item: Array = Items.WEARABLE_ITEMS[Items.unlocked_wearable_items[i]]
 		new_button = Button.new()
 		new_button.text = cur_item[Items.WearableItems.NAME]
 		

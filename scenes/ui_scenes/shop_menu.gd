@@ -13,7 +13,7 @@ enum{
 @onready var buy_button: Button = $ItemInformationContainer/HBoxContainer/BuyButton
 @onready var coins_label: Label = $CoinsLabel
 
-@onready var customise_camera: Camera3D = $CustomCamera
+@onready var custom_camera: Camera3D = $CustomCamera
 
 @export var base_object: Node3D
 
@@ -66,19 +66,18 @@ func delete_self() -> void:
 
 
 func do_starting_camera_animation() -> void:
-	customise_camera.global_transform = get_viewport().get_camera_3d().global_transform
-	print(get_viewport().get_camera_3d())
-	print(get_viewport().get_camera_3d().global_transform)
-	customise_camera.make_current()
+	custom_camera.global_position = get_camera_position()
+	custom_camera.global_rotation = Vector3.ZERO
+	#custom_camera.global_transform = get_viewport().get_camera_3d().global_transform
+	custom_camera.make_current()
 	
 	var tween := get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_CUBIC)
 	
 	
-	tween.tween_property(customise_camera, "global_position", get_camera_position(), 5)
-	tween.parallel().tween_property(customise_camera, "global_rotation", Vector3(0, 0, 0), 5)
-	tween.parallel().tween_property(player, "global_rotation:y", PI/4, 5)
+	tween.tween_property(custom_camera, "global_position", get_camera_position(), 5)
+	tween.parallel().tween_property(custom_camera, "global_rotation", Vector3(0, 0, 0), 5)
 	
 	player.play_animation_idle()
 	
@@ -115,24 +114,32 @@ func fill_shop_items_slots() -> void:
 
 func show_item_information(item: ShopItem) -> void:
 	item_information_container.show()
+	buy_button.text = "Buy"
 	
 	name_label.text = item.item_name + ": " + str(item.item_cost) + " coins"
 	desc_label.text = item.item_description
 	
 	if buy_button.has_connections("pressed"):
-		buy_button.pressed.disconnect(buy_item)
+		if buy_button.pressed.is_connected(buy_item):
+			buy_button.pressed.disconnect(buy_item)
+		if buy_button.pressed.is_connected(sell_item):
+			buy_button.pressed.disconnect(sell_item)
 	buy_button.pressed.connect(buy_item.bind(item))
 
 
 func show_sell_item_information(sell_cost: int) -> void:
 	item_information_container.show()
+	buy_button.text = "Sell"
 	
 	name_label.text = ItemInteractions.held_item.object_type
 	desc_label.text = "Sell for " + str(sell_cost) + " coins"
 	
 	if buy_button.has_connections("pressed"):
-		buy_button.pressed.disconnect(buy_item)
-	buy_button.pressed.connect(sell_item)
+		if buy_button.pressed.is_connected(buy_item):
+			buy_button.pressed.disconnect(buy_item)
+		if buy_button.pressed.is_connected(sell_item):
+			buy_button.pressed.disconnect(sell_item)
+	buy_button.pressed.connect(sell_item.bind(sell_cost))
 
 
 enum WearableItems{
@@ -142,8 +149,8 @@ enum WearableItems{
 func buy_item(item: ShopItem) -> void:
 	if PlayerInformation.coins >= item.item_cost:
 		PlayerInformation.coins -= item.item_cost
-		var item_info_array: Array = [item.item_name, item.item_description, item.item_type, item.item_file]
-		Items.unlocked_wearable_items.push_back(item_info_array)
+		#var item_info_array: Array = [item.item_name, item.item_description, item.item_type, item.item_file]
+		Items.unlocked_wearable_items.push_back(Items.WEARABLE_ITEMS.find(item.item_name))
 		update_coins_amount()
 	
 
@@ -154,6 +161,7 @@ func sell_item(sell_amount: int) -> void:
 		update_coins_amount()
 		for child: Node in items_to_sell_grid_container.get_children():
 			child.queue_free()
+		item_information_container.hide()
 	else:
 		printerr("Not holding anything?")
 

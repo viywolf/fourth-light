@@ -27,7 +27,7 @@ size = Vector3(16, 2, 16)
 [sub_resource type="Resource" id="Resource_yq8va"]
 script = ExtResource("3_wwe8e")
 item_name = "Apple"
-item_description = "Its an apple. Theres appletrees evrytwhere but this shops sellingit for mcuh fmore for augh i can t tye"
+item_description = "Its an apple. There's apple trees everywhere around here but this shop is selling it for some reason."
 item_cost = 5
 metadata/_custom_type_script = "uid://cfu8qcs5efdyc"
 
