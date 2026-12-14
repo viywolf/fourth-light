@@ -85,6 +85,9 @@ func do_starting_camera_animation() -> void:
 
 
 
+## Gets a suitable camera position in relation to the shop
+## mesh. This may need adjusting depending on the shop mesh and location
+## (also does not take in account rotation)
 func get_camera_position() -> Vector3:
 	var target_pos: Vector3 =  base_object.global_position
 	target_pos.x += 3.5
@@ -127,6 +130,8 @@ func show_item_information(item: ShopItem) -> void:
 	buy_button.pressed.connect(buy_item.bind(item))
 
 
+## show_item_information() clone but specifically for 
+## selling the singular item you are holding (ItemInteractions)
 func show_sell_item_information(sell_cost: int) -> void:
 	item_information_container.show()
 	buy_button.text = "Sell"

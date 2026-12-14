@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b552056eneq6p"]
 
 [ext_resource type="Script" uid="uid://coneulr6cjv6r" path="res://scenes/features/creature/creature.gd" id="1_muvty"]
+[ext_resource type="AudioStream" uid="uid://drw72i3aywm4w" path="res://assets/audio/sfx/click.mp3" id="2_45j3w"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_muvty"]
 
@@ -47,5 +48,13 @@ mesh = SubResource("SphereMesh_0ld40")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SensingArea" unique_id=117766691]
 shape = SubResource("SphereShape3D_muvty")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=655843967]
+stream = ExtResource("2_45j3w")
+volume_db = 10.0
+
+[node name="NoiseTimer" type="Timer" parent="AudioStreamPlayer" unique_id=1418403929]
+autostart = true
+
 [connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]
 [connection signal="body_exited" from="SensingArea" to="." method="_on_sensing_area_body_exited"]
+[connection signal="timeout" from="AudioStreamPlayer/NoiseTimer" to="." method="_on_noise_timer_timeout"]

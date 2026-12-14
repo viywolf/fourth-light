@@ -90,7 +90,7 @@ script = ExtResource("7_lbei1")
 [node name="WornItemsPositions" type="Node3D" parent="WornItems" unique_id=1198831513]
 
 [node name="Head" type="Node3D" parent="WornItems/WornItemsPositions" unique_id=1029668966]
-transform = Transform3D(1, 0, 0, 0, 0.96118903, 0.27589053, 0, -0.27589053, 0.96118903, 0, 0.6566912, 0.07117814)
+transform = Transform3D(1, 0, 0, 0, 0.96118903, 0.27589053, 0, -0.27589053, 0.96118903, 0, 0.677811, 0.08808625)
 
 [node name="FirstPersonPOVCamera" type="Camera3D" parent="." unique_id=2089623498]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.51955247, 0.35179776)

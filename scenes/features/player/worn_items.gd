@@ -19,11 +19,6 @@ func wear_item(item_position: String, item_file: String) -> void:
 	if item_file == "":
 		return
 	
-	# TODO temp here
-	if item_position != "head":
-		print("Item position: " + str(item_position))
-		return
-	
 	if PlayerInformation.currently_worn_items[item_position] != "":
 		clear_items(item_position)
 		

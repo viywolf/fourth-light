@@ -13,6 +13,8 @@ var held_item: Node
 
 var items_to_delete: Array[Node]
 
+## Returns false if it was unable to pick the item up (due to already holding something)
+## else return true and reparent the item to player
 func pick_up_item(item: Node) -> bool:
 	if is_holding_item: 
 		return false
@@ -25,11 +27,10 @@ func pick_up_item(item: Node) -> bool:
 	item.position = Vector3.ZERO
 	item.is_interactable = false
 	held_item = item
-	
-	#PlayerInformation.player_controller.get_node("InteractionUI").delete_interactable_button(str(held_item))
-	
 	return true
 
+
+## Drops/throws the item, reparenting it to the world.
 func drop_item(item: Node, time_held: float) -> void:
 	var world: Node3D = get_tree().get_nodes_in_group("world")[0]
 	item.reparent(world)

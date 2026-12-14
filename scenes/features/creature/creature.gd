@@ -7,8 +7,12 @@ extends CharacterBody3D
 @export var gravity: float = 10
 @export var jump_velocity: float = 4
 
+@export var default_noise_file: AudioStream = load("res://assets/audio/sfx/click.mp3")
 
 var objects_in_sense_area: Dictionary[Node3D, bool] 
+
+func _ready() -> void:
+	$AudioStreamPlayer.stream = default_noise_file
 
 func _physics_process(delta: float) -> void:
 	self.velocity.x += randf_range(-base_speed, base_speed) * delta
@@ -29,8 +33,6 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	print(velocity)
-	
 
 
 func _on_sensing_area_body_entered(body: Node3D) -> void:
@@ -41,9 +43,10 @@ func _on_sensing_area_body_exited(body: Node3D) -> void:
 	objects_in_sense_area.erase(body)
 
 
+## Currently makes the creature "panic" when the player is in range
+## can also be extened to other stuff (maybe this should be abstract function)
 func handle_sensing(delta: float) -> void:
 	if objects_in_sense_area.get(PlayerInformation.player) != null:
-		print("player in range")
 		accel_quickly(delta)
 		if randf() > 0.99 and self.is_on_floor():
 			jump()
@@ -68,3 +71,16 @@ func return_to_normal_speed() -> void:
 
 func jump() -> void:
 	self.velocity.y += jump_velocity + randf_range(-1, 1)
+	
+	
+func spin() -> void:
+	pass
+
+
+func play_default_noise() -> void:
+	$AudioStreamPlayer.play()
+
+
+func _on_noise_timer_timeout() -> void:
+	play_default_noise()
+	$AudioStreamPlayer/NoiseTimer.start(randf_range(3, 8))

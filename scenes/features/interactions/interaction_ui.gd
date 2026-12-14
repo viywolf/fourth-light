@@ -38,6 +38,7 @@ func _input(event: InputEvent) -> void:
 		set_button_active(current_button_selected)
 
 
+## Calls the interaction method on the currently selected button
 func interact() -> void:
 	if current_button_selected < buttons_container.get_child_count():
 		var button_chosen: Button = buttons_container.get_child(current_button_selected)
@@ -78,7 +79,8 @@ func add_interactable_button(object_name: String, object_id: String, object_type
 		
 	current_held_item_id = object_id
 	
-	
+
+## Deletes the interactable button corresponding to whatever object id is given
 func delete_interactable_button(object_id: String) -> void:
 	for child in buttons_container.get_children():
 		if child.object_id == object_id:
@@ -87,6 +89,7 @@ func delete_interactable_button(object_id: String) -> void:
 	current_held_item_id = ""
 	
 
+## Visually set the current button
 func set_button_active(button_no: int) -> void:
 	if buttons_container.get_child_count() == 0:
 		return

@@ -1,7 +1,7 @@
 # Fourth Light
 A 3D exploration game made in Godot. Check it out at [itch.io](https://viywolf.itch.io/fourth-light).
 
-Godot 4.7 and Blender 4.3 was used to make this project.
+Godot 4.8 and Blender 4.3 was used to make this project.
 
 ## How To Play
 Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the executable that you want to play. Alternatively, play the web version though this is much slower to load.
@@ -45,3 +45,14 @@ Go to the [itch.io page](https://viywolf.itch.io/fourth-light) and download the 
 - Character customisation system (press 2 to enable)
 - 1st/3rd person camera toggle (press 1/3 respectively)
 - Flight obstacle course and glider improvement
+
+### Week 8
+![](https://github.com/viywolf/fourth-light/blob/main/assets/promo_images/InGameScreenshotW8.png)
+- Added shop system. Buy and sell items.
+- Reworked water and added a shader
+- Added Terrain3D
+- Added a creature base
+- Logo!
+
+### Other notes
+Terrain3D was also used in this project. I have no idea what's going on with it though so before exporting convert it to a mesh (bake ArrayMesh) and delete it temporarily.

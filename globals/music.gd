@@ -1,11 +1,4 @@
 extends AudioStreamPlayer
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func change_music(music_to_change_to: AudioStream) -> void:
+	self.stream = music_to_change_to

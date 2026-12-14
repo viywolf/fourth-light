@@ -29,6 +29,7 @@ var current_dialogue_bubble: Node3D
 @abstract func check_conditions() -> void
 
 func on_item_taken(item: MoveableInteractableObject) -> void:
+	print(item)
 	pass
 
 

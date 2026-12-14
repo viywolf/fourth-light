@@ -9,6 +9,9 @@ extends CanvasLayer
 @onready var preview_texture_rect: TextureRect = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer2/PreviewTextureRect
 @onready var wear_button: Button = $Control/ItemInformationContainer/HBoxContainer/VBoxContainer2/WearButton
 
+# Use this to preview images before wearing it
+# Maybe also add a wear indication on the item slot
+var saved_item_and_pos: Array = []
 
 var is_initial_camera_animation_complete: bool = false
 
@@ -32,6 +35,8 @@ func delete_self() -> void:
 	queue_free()
 
 
+## TODO: When rotating the player to face the camera, if you
+## exit out the menu too quickly it will continue rotating despite you moving
 func do_starting_camera_animation() -> void:
 	customise_camera.global_transform = get_viewport().get_camera_3d().global_transform
 	customise_camera.make_current()
@@ -59,10 +64,10 @@ func get_camera_position() -> Vector3:
 	return target_pos
 	
 	
-
+## Adds all unlocked items (and remove button) to the UI
 func fill_wearable_items_slots() -> void:
-	# Add remove button
 	
+	# Add remove button
 	var new_button := Button.new()
 	new_button.text = "Clear Items"
 	
@@ -91,6 +96,7 @@ func fill_wearable_items_slots() -> void:
 		grid_container.add_child(new_button)
 
 
+## Shows the item information section and fills it accordingly
 func show_item_information(item_array: Array) -> void:
 	item_information_container.show()
 	
