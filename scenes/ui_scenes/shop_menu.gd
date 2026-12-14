@@ -146,11 +146,19 @@ enum WearableItems{
 	NAME, DESCRIPTION, POSITION, FILE
 }
 
+func get_wearable_items_index(item_name: String) -> int:
+	for i in range(Items.WEARABLE_ITEMS.size()):
+		var item = Items.WEARABLE_ITEMS[i]
+		if item[Items.WearableItems.NAME] == item_name:
+			return i
+	printerr(item_name + " not found in items array")
+	return -1
+
 func buy_item(item: ShopItem) -> void:
 	if PlayerInformation.coins >= item.item_cost:
 		PlayerInformation.coins -= item.item_cost
 		#var item_info_array: Array = [item.item_name, item.item_description, item.item_type, item.item_file]
-		Items.unlocked_wearable_items.push_back(Items.WEARABLE_ITEMS.find(item.item_name))
+		Items.unlocked_wearable_items.push_back(get_wearable_items_index(item.item_name))
 		update_coins_amount()
 	
 

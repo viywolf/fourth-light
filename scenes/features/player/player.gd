@@ -119,6 +119,10 @@ func _process(_delta: float) -> void:
 		else:
 			if player_customisation_scene != null:
 				player_customisation_scene.delete_self()
+				
+	# TODO : delte this
+	if Input.is_action_just_pressed("ui_up"):
+		PlayerInformation.coins += 100
 
 
 func _physics_process(delta: float) -> void:

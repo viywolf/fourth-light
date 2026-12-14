@@ -97,6 +97,8 @@ func show_item_information(item_array: Array) -> void:
 	name_label.text = item_array[Items.WearableItems.NAME]
 	desc_label.text = item_array[Items.WearableItems.DESCRIPTION]
 	
+	if wear_button.has_connections("pressed"):
+		wear_button.pressed.disconnect(wear_item)
 	wear_button.pressed.connect(wear_item.bind(item_array[Items.WearableItems.POSITION], item_array[Items.WearableItems.FILE]))
 
 

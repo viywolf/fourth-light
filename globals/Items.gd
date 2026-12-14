@@ -12,21 +12,27 @@ const WEARABLE_ITEMS: Array[Array] = [
 	["Name","Description here", "head", "res://assets/blender/exports/apple.glb"],
 ]
 
-var unlocked_wearable_items: Array[int] = [
+var unlocked_wearable_items: Array = [
 	0,
 ]
 
 
+func convert_saved_unlocked_items_array_to_int() -> void:
+	for i in range(unlocked_wearable_items.size()):
+		unlocked_wearable_items[i] = int(unlocked_wearable_items[i])
+
+
 func save() -> Dictionary:
 	return {
-		"filename": self.scene_file_path,
+		"filename": "Items",
 		"unlocked_wearable_items": unlocked_wearable_items,
 	}
 
 
 func load_data() -> void:
-	var data: Dictionary = SaveFile.get_save_data(self.scene_file_path)[0]
+	var data: Dictionary = SaveFile.get_save_data("Items")[0]
 	for key in data.keys():
 		match key:
 			"unlocked_wearable_items": 
 				unlocked_wearable_items = data[key]
+	convert_saved_unlocked_items_array_to_int()

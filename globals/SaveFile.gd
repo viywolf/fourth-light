@@ -46,6 +46,7 @@ func save_game() -> void:
 			printerr("Node " + str(node) + " in saveables group does not have save() method")
 			
 	# Add global data separately
+	# Remember to change the SaveFile.get_save_data(get_file_path_i_forgot_the_name)[0] to SaveFile.get_save_data("settings")[0]
 	var cur_data = Settings.save()
 	var json_string_data = JSON.stringify(cur_data)
 	save_file.store_line(json_string_data)
