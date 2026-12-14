@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dlj2x5ulh0dtc" path="res://scenes/features/water/water.tscn" id="13_a8y0u"]
 [ext_resource type="Shader" uid="uid://cn0cbhkc31iii" path="res://shaders/grass.gdshader" id="15_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://28jc4ximb2vq" path="res://assets/blender/exports/grass_bunch.glb" id="16_muem4"]
+[ext_resource type="PackedScene" uid="uid://b552056eneq6p" path="res://scenes/features/creature/creature.tscn" id="17_muem4"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7fgmp"]
 size = Vector2(16, 16)
@@ -196,3 +197,6 @@ displacement_sharpness = 0.5
 show_checkered = true
 top_level = true
 metadata/_edit_lock_ = true
+
+[node name="Creature" parent="." unique_id=1601070255 instance=ExtResource("17_muem4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.086506)
