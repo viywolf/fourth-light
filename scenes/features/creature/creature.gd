@@ -3,33 +3,34 @@ class_name Creature
 extends CharacterBody3D
 
 @export var max_velocity := Vector3(10, 10, 10)
-@export var base_speed: float = 5
-@export var gravity: float = 3
+@export var base_speed: float = 20
+@export var gravity: float = 10
+@export var jump_velocity: float = 4
 
 
-var objects_in_sense_area: Dictionary[Node3D, bool] = {
-	
-}
+var objects_in_sense_area: Dictionary[Node3D, bool] 
 
 func _physics_process(delta: float) -> void:
 	self.velocity.x += randf_range(-base_speed, base_speed) * delta
 	self.velocity.z += randf_range(-base_speed, base_speed) * delta
 	
+	self.velocity.y -= gravity * delta
+	if self.is_on_floor():
+		self.velocity.y = 0
+	
 	handle_sensing(delta)
 	
 	self.velocity.x = clampf(self.velocity.x, -max_velocity.x, max_velocity.x)
 	self.velocity.z = clampf(self.velocity.z, -max_velocity.z, max_velocity.z)
-	
-	self.position.y -= gravity * delta
 
-	# Rotate to movement direction if velocity is high enough
-	if self.velocity.x > 0.001 or self.velocity.z > 0.001:
-		var facing_angle = atan2(velocity.x, velocity.z)
-		self.rotation.y = lerp_angle(rotation.y, facing_angle, 10 * delta)
+	# Rotate to movement direction
+	var facing_angle = atan2(velocity.x, velocity.z)
+	self.rotation.y = lerp_angle(rotation.y, facing_angle, 10 * delta)
 	
 	move_and_slide()
 	
-	handle_sensing(delta)
+	print(velocity)
+	
 
 
 func _on_sensing_area_body_entered(body: Node3D) -> void:
@@ -42,7 +43,10 @@ func _on_sensing_area_body_exited(body: Node3D) -> void:
 
 func handle_sensing(delta: float) -> void:
 	if objects_in_sense_area.get(PlayerInformation.player) != null:
+		print("player in range")
 		accel_quickly(delta)
+		if randf() > 0.99 and self.is_on_floor():
+			jump()
 	else:
 		return_to_normal_speed()
 
@@ -54,9 +58,13 @@ func slow_to_a_stop(delta: float) -> void:
 	
 func accel_quickly(delta: float) -> void:
 	max_velocity = Vector3(10, 10, 10)
-	self.velocity.x += randf_range(self.velocity.x - 5, self.velocity.x + 5) * delta
-	self.velocity.z += randf_range(self.velocity.z - 5, self.velocity.z + 5) * delta
+	self.velocity.x += randf_range(-5, self.velocity.x + 5) * delta
+	self.velocity.z += randf_range(-5, self.velocity.z + 5) * delta
 
 
 func return_to_normal_speed() -> void:
 	max_velocity = Vector3(3, 3, 3)
+
+
+func jump() -> void:
+	self.velocity.y += jump_velocity + randf_range(-1, 1)
